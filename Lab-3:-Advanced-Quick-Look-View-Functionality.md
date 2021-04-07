@@ -86,7 +86,7 @@ Once the code is being served, navigate to the hosted Workbench.
 
 Open the Toolbox and select your ACE. Click on the Card to open the Quick Look View.
 
-![](./assets/lab3-ace-1.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab3-ace-1.png?raw=true)
 
 Since the `onAction` handler has not been changed to handle the item click, clicking on an item
 does nothing.
@@ -239,7 +239,7 @@ public onAction(action: IActionArguments): void {
 Reload the workbench, click on the Card to open the Quick Look View, and click on an
 item in the Quick Look View.
 
-![](./assets/lab3-detailed.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab3-detailed.png?raw=true)
 
 Try clicking "Back" and clicking on another item.
 
