@@ -1,5 +1,3 @@
-# Lab \#0 Prerequisites
-
 ## Environment
 
 Attendees must ensure they are using the following major versions of these dependencies:
