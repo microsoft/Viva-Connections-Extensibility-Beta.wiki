@@ -19,7 +19,7 @@ yo @microsoft/sharepoint --plusbeta
 Scaffold your solution as you would like, but ensure you select `Adaptive Card Extension`
 when asked which component type to create.
 
-![](./assets/lab1-yo.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-yo.png?raw=true)
 
 > **NOTE**: Ensure `Y` is entered for *"Do you want to allow tenant admin the choice of being
 > able to deploy the solution to all sites immediately without running any feature deployment
@@ -47,14 +47,14 @@ Once the code is being served, navigate to the hosted Workbench.
 
 Open the Toolbox and select your ACE.
 
-![](./assets/lab1-toolbox.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-toolbox.png?raw=true)
 
 ### 2.1 - Card View
 
 ACEs can render in two distinct ways. The first way an ACE can render is called the `Card View`.
 When rendered on a Dashboard or a Page, ACEs will always start in this view.
 
-![](./assets/lab1-hw-ace.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-hw-ace.png?raw=true)
 
 ### 2.2 - Quick Look View
 
@@ -64,12 +64,11 @@ launch a larger, customized experience.
 `Preview` or `Read` mode to interact with the ACE.
 
 Switch the Workbench to Preview mode.
-
-![](./assets/lab1-preview.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-preview.png?raw=true)
 
 Click on the `Quick Look` button on the ACE.
 
-![](./assets/lab1-hw-ql.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-hw-ql.png?raw=true)
 
 ## 3 - Examine the scaffolded code
 
@@ -125,7 +124,7 @@ protected renderCard(): string | undefined {
 */
 ```
 
-![](./assets/lab1-default.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-default.png?raw=true)
 
 > Uncomment out `renderCard`.
 
@@ -171,15 +170,15 @@ Card Views must extend from these base classes:
 
 - `BaseBasicCardView`
 
-![](./assets/lab1-basic-ace.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-basic-ace.png?raw=true)
 
 - `BaseImageCardView`
 
-![](./assets/lab1-image-ace.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-image-ace.png?raw=true)
 
 - `BasePrimaryTextCardView`
 
-![](./assets/lab1-primary-ace.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-primary-ace.png?raw=true)
 
 Each of these Views will render differently and have different constraints on what data can be provided
 to the template.
@@ -227,9 +226,9 @@ Initially, there won't be any change in the Card. This is because the `Medium` C
 
 > Change the Card size by going to the Property Pane and selecting `Large`.
 
-![](./assets/lab1-size.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-size.png?raw=true)
 
-![](./assets/lab1-large.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-large.png?raw=true)
 
 Clicking on the "Bing" button will open Bing in a new tab.
 
@@ -353,7 +352,7 @@ public get template(): ISPFxAdaptiveCard {
 }
 ```
 
-![](./assets/lab1-new-ql.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-new-ql.png?raw=true)
 
 ### 3.3 - Action handlers
 
@@ -409,7 +408,7 @@ to encapsulate all your `Edit` mode logic.
 
 ### 3.4.1 - Default Properties
 
-![](./assets/lab1-default-config.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-default-config.png?raw=true)
 
 Every ACE has three default properties, which can be configured in the Property Pane:
 
@@ -442,7 +441,7 @@ Pane field for the icon. An explicit Property Pane field would need to added to
 `getPropertyPaneConfiguration` if the ACE wanted the `iconProperty` to be configurable. `title` behaves
 identically.
 
-![](./assets/lab1-config-no-icon.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-config-no-icon.png?raw=true)
 
 ### 3.5 - Re-rendering
 
@@ -487,7 +486,7 @@ The Static ACE Card is a first-party ACE, which can be used to prototype differe
 layouts or behaviors for your ACE. Add the Static ACE and use the Property Pane to change its
 look and feel.
 
-![](./assets/lab1-static-ace.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-static-ace.png?raw=true)
 
 You can use the Adaptive Card templating engine to build complex UX scenarios. Get inspired with
 samples at https://adaptivecards.io/samples/.
