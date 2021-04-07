@@ -9,7 +9,7 @@ Start with the solution from the previous labs.
 yo @microsoft/sharepoint --plusbeta
 ```
 
-![](./assets/lab4-yo.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-yo.png?raw=true)
 
 > **IMPORTANT NOTE**: `npm install` will fail during the package scaffolding for a known issue.
 
@@ -46,32 +46,32 @@ gulp package-solution --ship
 Take your solution `.sppkg` from the `sharepoint/solution/` folder and upload it to Tenant
 App Catalog.
 
-![](./assets/lab4-catalog.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-catalog.png?raw=true)
 
 Deploy your solution. Ensure the *"Make this solution available to all sites in the
 organization"* box is checked.
 
-![](./assets/lab4-deploy.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-deploy.png?raw=true)
 
 Sync the solution to Teams.
 
-![](./assets/lab4-sync.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-sync.png?raw=true)
 
 Confirm the sync was successful.
 
-![](./assets/lab4-confirm.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-confirm.png?raw=true)
 
 ### 1.3 - Add a new Personal Tab
 
 Go to [Teams Web](https://teams.microsoft.com) and click on the `...` icon. Click on *"More apps"*.
 
-![](./assets/lab4-apps.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-apps.png?raw=true)
 
 You should see your newly uploaded Teams Personal App. Click on it and select *"Add"*.
 
 Open your new Personal Tab and grab this highlighted portion from the URL.
 
-![](./assets/lab4-url.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-url.png?raw=true)
 
 This is the Tab's `appID`. Save this information for later.
 
@@ -81,7 +81,7 @@ This is the Tab's `appID`. Save this information for later.
 yo @microsoft/sharepoint --plusbeta
 ```
 
-![](./assets/lab4-yo-2.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-yo-2.png?raw=true)
 
 ### 3.1 - Add a Teams deep link
 
@@ -120,11 +120,11 @@ Repeat Step 1.2 to re-package and re-deploy the solution.
 The Viva Connections Dashboard is available on the Home Site of the tenant. A Home Site has already
 been provisioned for the DevKitchen Tenants at (https://<yourtenant>.sharepoint.com).
 
-![](./assets/lab4-new.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-new.png?raw=true)
 
 ### 4.1 - Add cards to the Dashboard
 
-![](./assets/lab4-add.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-add.png?raw=true)
 
 Add your HelloWorld and TeamsHelloWorld ACEs to the Dashboard, and publish the Dashboard.
 
