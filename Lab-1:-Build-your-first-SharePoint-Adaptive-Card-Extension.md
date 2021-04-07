@@ -1,0 +1,506 @@
+Adaptive Card Extensions (ACEs) are a new SharePoint Framework component type, which enable
+developers to build rich, native extensions to Viva Connections' Dashboards and SharePoint
+Pages. Since Adaptive Card Extensions use Microsoft's Adaptive Card Framework to generate UI
+with its declarative JSON schema, you only need to focus on your component's business logic
+and let SPFx handle making your component look good and work across all platforms.
+
+## 1 - Scaffold an Adaptive Card Extension project
+
+Install the DevKitchen SPFx generator.
+```Shell
+npm install -g @microsoft/generator-sharepoint@1.13.0-abeta.7
+```
+
+Run the generator with the `--plusbeta` option.
+```Shell
+yo @microsoft/sharepoint --plusbeta
+```
+
+Scaffold your solution as you would like, but ensure you select `Adaptive Card Extension`
+when asked which component type to create.
+
+![](./assets/lab1-yo.png)
+
+> **NOTE**: Ensure `Y` is entered for *"Do you want to allow tenant admin the choice of being
+> able to deploy the solution to all sites immediately without running any feature deployment
+> or adding apps in sites?"*. This setting is needed for a future lab.
+
+After the dependencies are installed and your project is scaffolded we are ready to continue
+with Lab \#1.
+
+## 2 - Serve the ACE in the Workbench
+
+Before digging into the code, run the scaffolded output and see what an Adaptive
+Card Extension looks like. The inner development loop with ACEs is very similar to SPFx
+Web Parts. We can serve locally and run the code on the workbench.
+
+```Shell
+gulp serve -l --nobrowser
+```
+
+- `-l`, skips tests and `tslint` to make the inner loop faster
+- `--nobrowser`, skips trying to launch the `localhost` test page
+
+Once the code is being served, navigate to the hosted Workbench.
+
+> https://{tenant}.sharepoint.com/_layouts/15/workbench.aspx
+
+Open the Toolbox and select your ACE.
+
+![](./assets/lab1-toolbox.png)
+
+### 2.1 - Card View
+
+ACEs can render in two distinct ways. The first way an ACE can render is called the `Card View`.
+When rendered on a Dashboard or a Page, ACEs will always start in this view.
+
+![](./assets/lab1-hw-ace.png)
+
+### 2.2 - Quick Look View
+
+The second way an ACE can render is called the `Quick Look View`. When interacted with, ACEs can
+launch a larger, customized experience.
+> **Note**: ACE interaction is disabled while in Edit mode. The Workbench or Page must be in
+`Preview` or `Read` mode to interact with the ACE.
+
+Switch the Workbench to Preview mode.
+
+![](./assets/lab1-preview.png)
+
+Click on the `Quick Look` button on the ACE.
+
+![](./assets/lab1-hw-ql.png)
+
+## 3 - Examine the scaffolded code
+
+### 3.1 - Base class
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+
+```typescript
+export default class HelloWorldAdaptiveCardExtension extends BaseAdaptiveCardExtension<
+  IHelloWorldAdaptiveCardExtensionProps
+  IHelloWorldAdaptiveCardExtensionState
+> {
+  // ...
+}
+```
+
+All ACEs must extend from the `BaseAdaptiveCardExtension` class. There are two optional generics,
+which can be defined.
+
+1. `TProperties` - Similar to Web Parts, this is
+the set of persisted properties of the component (*property bag*).
+2. `TState` -  Unique to ACEs and can *optionally* define the set of
+renderable data.
+
+There may be overlap between these two interfaces. For example,
+`IHelloWorldAdaptiveCardExtensionProps` and `IHelloWorldAdaptiveCardExtensionState` both share the
+`description` property.
+
+### 3.2 - Render
+
+```typescript
+protected renderCard(): string | undefined {
+  return CARD_VIEW_REGISTRY_ID;
+}
+
+protected renderQuickLook(): string | undefined {
+  return QUICK_LOOK_REGISTRY_ID;
+}
+```
+
+`renderCard` and `renderQuickLook` are `virtual` methods, which return a string identifier to a
+registered View; more on View registration later. These methods are invoked during the **initial**
+render of either the Card View or the Quick Look View, respectively. If `renderCard` is not overriden,
+then a default Card View will be rendered.
+
+> Comment out `renderCard` and see what happens.
+
+```typescript
+/*
+protected renderCard(): string | undefined {
+  return CARD_VIEW_REGISTRY_ID;
+}
+*/
+```
+
+![](./assets/lab1-default.png)
+
+> Uncomment out `renderCard`.
+
+The default Card View, will render using the following properties from the manifest:
+
+- Icon - `officeFabricIconFontName` or `iconImageUrl`
+- Title - `title`
+- Card text - `description`
+
+> **Note**: Unlike with the Card View, there is no default Quick Look View.
+
+### 3.2.1 - View registration
+For a View to be used it must be registered with its respective `ViewNavigator`.
+
+```typescript
+declare class ViewNavigator<TView extends IAdaptiveCardExtensionView> {
+  /**
+    * Registers a new View.
+    *
+    * @remarks `initializer` must return an instance of an {@link IAdaptiveCardExtensionView}.
+    *
+    * @remarks `initializer` is not called until `id` is pushed onto the View stack.
+    *
+    * @param id - Unique identifier for the Card View.
+    * @param initializer - Function that returns a new Card View, which is only called if no Card View with the id already exists.
+    */
+  register(id: string, initializer: () => TView): void;
+}
+```
+
+```typescript
+this.cardNavigator.register(CARD_VIEW_REGISTRY_ID, () => new CardView());
+this.quickLookNavigator.register(QUICK_LOOK_REGISTRY_ID, () => new QuickLookView());
+```
+
+> **Note**: Registration must be done before a View is used.
+
+### 3.2.2 - Card Views
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
+
+Card Views must extend from these base classes:
+
+- `BaseBasicCardView`
+
+![](./assets/lab1-basic-ace.png)
+
+- `BaseImageCardView`
+
+![](./assets/lab1-image-ace.png)
+
+- `BasePrimaryTextCardView`
+
+![](./assets/lab1-primary-ace.png)
+
+Each of these Views will render differently and have different constraints on what data can be provided
+to the template.
+
+> **Note**: Card Views' Adaptive Card template are fixed and cannot be changed.
+
+Additionally there is an optional generic for stateful data the View needs to render.
+
+1. `TState` - The properties of the View's generic state interface must be a subset of the properties of the ACE's state interface
+
+> **Note**: SPFx will automatically propogate changes to the ACE's state to each View.
+
+The `data` getter is the only method, which must be implemented by a Card View. The return type is
+unique to the parent class of the View.
+
+`cardButtons` determines how many buttons appear on the Card and what action to perform when clicked.
+If `cardButtons` is not implemented then no buttons will appear on the Card.
+
+> Add a second button.
+
+```typescript
+public get cardButtons(): [ICardButton] | [ICardButton, ICardButton] | undefined {
+  return [
+    {
+      title: strings.QuickLookViewButton,
+      action: {
+        type: 'QuickLook'
+      }
+    },
+    {
+      title: 'Bing',
+      action: {
+        type: 'ExternalLink',
+        parameters: {
+          target: 'https://www.bing.com'
+        }
+      }
+    }
+  ];
+}
+```
+
+Initially, there won't be any change in the Card. This is because the `Medium` Card size for
+`BasePrimaryTextCardView` only shows one button. SPFx will select the first element in the tuple.
+
+> Change the Card size by going to the Property Pane and selecting `Large`.
+
+![](./assets/lab1-size.png)
+
+![](./assets/lab1-large.png)
+
+Clicking on the "Bing" button will open Bing in a new tab.
+
+`onCardSelection` determines what will happen if the Card is clicked. If `onCardSelection` is not
+implemented then nothing will happen when the Card is clicked.
+> Change the Card selection to open the Quick Look.
+
+```typescript
+public get onCardSelection(): IQuickLookButton | IExternalLinkButton | undefined {
+  return {
+    type: 'QuickLook',
+  };
+}
+```
+Clicking on the Card will now open the Quick Look.
+
+### 3.2.3 - Quick Look Views
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickLookView/QuickLookView.ts`.
+
+Quick Look Views must extend from `BaseQuickLookView`. There are two optional generics, which can be
+defined.
+
+1. `TData` - The type returned from the `data` getter method.
+2. `TState` - Similar to the Card View, this is the set of stateful data the View needs to render.
+`TState` must share properties with the ACE's state interface.
+
+A Quick Look View has more control over the Adaptive Card template schema than a Card View. The
+`template` getter must return valid Adaptive Card template JSON. SPFx ACEs support Adaptive Card
+templating. The properties on the object returned from the `data` getter will automatically be mapped
+to the bound template slot.
+
+For example, `${description}` is bound to `this.state.description`.
+
+```typescript
+public get data(): IQuickViewProps {
+  return {
+    // ...
+    description: this.state.description
+  };
+}
+```
+
+```typescript
+{
+  type: 'TextBlock',
+  text: '${description}',
+  wrap: true
+}
+```
+
+> **Note**: You must use the updated Adaptive Card binding syntax which uses `$` and brackets.
+
+Remove the icon and subtitle from the Quick Look, and add two buttons.
+
+> Update `IQuickViewProps`
+
+```typescript
+export interface IQuickViewProps {
+  iconProperty: string;
+  title: string;
+  description: string;
+}
+```
+
+> Update `data`.
+
+```typescript
+public get data(): IQuickViewProps {
+  return {
+    iconProperty: 'ActionCenter',
+    title: strings.Title,
+    description: this.state.description
+  };
+}
+```
+
+> Update `template`.
+
+```typescript
+public get template(): ISPFxAdaptiveCard {
+  return {
+    schema: 'http://adaptivecards.io/schemas/adaptive-card.json',
+    type: 'AdaptiveCard',
+    version: '1.2',
+    body: [
+      {
+        type: 'TextBlock',
+        weight: 'Bolder',
+        text: '${title}'
+      },
+      {
+        type: 'TextBlock',
+        text: '${description}',
+        wrap: true
+      },
+      {
+        type: 'ActionSet',
+        actions: [
+          {
+            type: 'Action.Submit',
+            title: 'Button One',
+            style: 'positive',
+            data: {
+              id: 'button1',
+              message: 'Clicked Button One'
+            }
+          },
+          {
+            type: 'Action.Submit',
+            title: 'Button Two',
+            data: {
+              id: 'button2',
+              message: 'Clicked Button Two'
+            }
+          }
+        ]
+      }
+    ]
+  };
+}
+```
+
+![](./assets/lab1-new-ql.png)
+
+### 3.3 - Action handlers
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+
+The Quick Look view has two buttons, but the HelloWorld ACE is currently not handling the `Submit`
+action. The `onAction` method is invoked whenver an Adaptive Card Action requires the ACE to do
+something, e.g. `Action.Submit`.
+
+> Override `onAction` to handle the two button clicks.
+
+```typescript
+import {
+  BaseAdaptiveCardExtension,
+  IActionArguments
+} from '@microsoft/sp-adaptive-card-extension-base';
+```
+
+```typescript
+public onAction(action: IActionArguments): void {
+  const { id, message } = action.args.data;
+  switch (id) {
+    case 'button1':
+      alert(message);
+      break;
+    case 'button2':
+      alert(message);
+      break;
+  }
+}
+```
+
+Clicking on either button will now launch an alert with the `data.message` value as defined in the
+`template` getter.
+
+### 3.4 - Property Pane
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+
+ACEs can be configured just like Web Parts. The API signatures are identical for:
+
+- `getPropertyPaneConfiguration`
+- `onPropertyPaneFieldChanged`
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldPropertyPane.ts`.
+
+The default scaffolding for ACEs uses a new API, which aims to minimize the bundle size when the
+component is not in `Edit` mode. `loadPropertyPaneResources` utilizes Webpack's chunking feature
+to separate the Property Pane specific code into its own JS file, which can then be loaded on demand.
+
+In addition to returning the Property Pane configuration, the `HelloWorldPropertyPane` class be used
+to encapsulate all your `Edit` mode logic.
+
+### 3.4.1 - Default Properties
+
+![](./assets/lab1-default-config.png)
+
+Every ACE has three default properties, which can be configured in the Property Pane:
+
+1. Title
+2. Icon
+3. Card Size
+
+Card Views are designed to automatically work across all card sizes. Aside from specifying
+a default card size, ACEs cannot control this property.
+
+However, if an ACE wants finer control over its title and icon the ACE can override the default
+behavior by returning a `title` and/or `iconProperty` property from the Card View `data` getter.
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
+
+> Change the icon to balloons.
+
+```typescript
+public get data(): IPrimaryTextCardParameters {
+  return {
+    iconProperty: 'Balloons',
+    primaryText: strings.PrimaryText,
+    description: this.state.description
+  };
+}
+```
+
+Since an `iconProperty` value in the `data` getter is specified, there will not be a default Property
+Pane field for the icon. An explicit Property Pane field would need to added to
+`getPropertyPaneConfiguration` if the ACE wanted the `iconProperty` to be configurable. `title` behaves
+identically.
+
+![](./assets/lab1-config-no-icon.png)
+
+### 3.5 - Re-rendering
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+
+In the HelloWorld example, when the `description` field in the Property Pane is changed the ACE will
+re-render with the updated value. This is achieved through calling `setState`.
+
+```typescript
+protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
+  this.setState({
+    description: newValue
+  });
+}
+```
+
+Passing `setState` a `Partial<TState>` object will update all Views with the new values.
+
+> **Note**: If no value or identical values are passed, a re-render will still occur.
+
+`setState` is not just limited to the Property Pane. It can be used in response to receiving new data
+or as a result of some user action.
+
+### 3.5.1 - State
+`state` must be initialized before calling `setState`, and it can only be initialized once.
+
+```typescript
+public onInit(): Promise<void> {
+  this.state = {
+    description: this.properties.description
+  };
+  // ...
+}
+```
+
+Unlike with `properties`, `state` is not persisted past the current session and should only be used for
+ephemeral View state. However, it is likely there will be overlap between the two objects.
+
+## 4 - Static ACE Card
+
+The Static ACE Card is a first-party ACE, which can be used to prototype different static
+layouts or behaviors for your ACE. Add the Static ACE and use the Property Pane to change its
+look and feel.
+
+![](./assets/lab1-static-ace.png)
+
+You can use the Adaptive Card templating engine to build complex UX scenarios. Get inspired with
+samples at https://adaptivecards.io/samples/.
+
+## Conclusion
+
+After this lab you should be familiar with:
+- Scaffolding an Adaptive Card Extension
+- Registering Views
+- Changing the Card View and Quick Look View
+- Basic action handling
+- Changing the Property Pane
+- Defer loading the Property Pane
+- How to use `state`
+- Difference between `properties` and `state`
+- Static ACE Card
