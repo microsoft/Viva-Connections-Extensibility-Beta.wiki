@@ -2,7 +2,7 @@
 1. Go to your home site and create a new list named "Instruction List".
 2. Add a "Single line of text" column named "Description".
 
-  ![](./assets/lab2-empty-list.png)
+  ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-empty-list.png?raw=true)
 
 3. Create a few items:
     - Title = Step 1, Description = Attend DevKitchen
@@ -10,9 +10,9 @@
     - Title = Step 3, Description = SPFx 🚀 🌝
 4. Get the list id
 
-  ![](./assets/lab2-list-settings.png)
+  ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-list-settings.png?raw=true)
 
-  ![](./assets/lab2-list-id.png)
+  ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-list-id.png?raw=true)
 
 Save this list id for the next step.
 
@@ -213,7 +213,7 @@ Once the code is being served, navigate to the hosted Workbench.
 
 Open the Toolbox and select your ACE.
 
-![](./assets/lab2-ace-1.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-1.png?raw=true)
 
 ## 3 - Conditional Card Views
 
@@ -294,7 +294,7 @@ protected renderCard(): string | undefined {
 
 Reload the Workbench.
 
-![](./assets/lab2-ace-2.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-2.png?raw=true)
 
 > **IMPORTANT NOTE**: There is a known bug where the `renderCard` method is not being called
 > again when the Card size is changed. We will fix this. The workaround is to change the
@@ -302,7 +302,7 @@ Reload the Workbench.
 
 > Change the Card size to Large. Refresh.
 
-![](./assets/lab2-ace-3.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-3.png?raw=true)
 
 ## 4 - Large Card interactivity
 
@@ -369,11 +369,11 @@ public onAction(action: IActionArguments): void {
 
 Reload the Workbench.
 
-![](./assets/lab2-ace-4.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-4.png?raw=true)
 
-![](./assets/lab2-ace-5.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-5.png?raw=true)
 
-![](./assets/lab2-ace-6.png)
+![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-6.png?raw=true)
 
 ## Conclusion
 
