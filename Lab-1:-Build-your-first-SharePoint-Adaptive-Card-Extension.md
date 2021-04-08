@@ -25,6 +25,8 @@ when asked which component type to create.
 > able to deploy the solution to all sites immediately without running any feature deployment
 > or adding apps in sites?"*. This setting is needed for a future lab.
 
+> The generator will prompt you for the template (Basic Card, Image, or Primary Text) used by the Card. Select "Primary Text Template" for this lab.
+
 After the dependencies are installed and your project is scaffolded we are ready to continue
 with Lab \#1.
 
