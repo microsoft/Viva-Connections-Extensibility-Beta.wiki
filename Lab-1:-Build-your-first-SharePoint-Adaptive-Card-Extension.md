@@ -58,9 +58,9 @@ When rendered on a Dashboard or a Page, ACEs will always start in this view.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-hw-ace.png?raw=true)
 
-### 2.2 - Quick Look View
+### 2.2 - Quick View
 
-The second way an ACE can render is called the `Quick Look View`. When interacted with, ACEs can
+The second way an ACE can render is called the `Quick View`. When interacted with, ACEs can
 launch a larger, customized experience.
 > **Note**: ACE interaction is disabled while in Edit mode. The Workbench or Page must be in
 `Preview` or `Read` mode to interact with the ACE.
@@ -68,7 +68,7 @@ launch a larger, customized experience.
 Switch the Workbench to Preview mode.
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-preview.png?raw=true)
 
-Click on the `Quick Look` button on the ACE.
+Click on the `Quick View` button on the ACE.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-hw-ql.png?raw=true)
 
@@ -106,14 +106,11 @@ protected renderCard(): string | undefined {
   return CARD_VIEW_REGISTRY_ID;
 }
 
-protected renderQuickLook(): string | undefined {
-  return QUICK_LOOK_REGISTRY_ID;
-}
 ```
 
-`renderCard` and `renderQuickLook` are `virtual` methods, which return a string identifier to a
-registered View; more on View registration later. These methods are invoked during the **initial**
-render of either the Card View or the Quick Look View, respectively. If `renderCard` is not overriden,
+`renderCard` is a `virtual` method, which returns a string identifier to a
+registered View; more on View registration later. This method is invoked during the **initial**
+render of the Card View. If `renderCard` is not overriden,
 then a default Card View will be rendered.
 
 > Comment out `renderCard` and see what happens.
@@ -132,11 +129,11 @@ protected renderCard(): string | undefined {
 
 The default Card View, will render using the following properties from the manifest:
 
-- Icon - `officeFabricIconFontName` or `iconImageUrl`
+- Icon - `officeFabricIconFontName`
 - Title - `title`
 - Card text - `description`
 
-> **Note**: Unlike with the Card View, there is no default Quick Look View.
+> **Note**: Unlike with the Card View, there is no default Quick View.
 
 ### 3.2.1 - View registration
 For a View to be used it must be registered with its respective `ViewNavigator`.
@@ -159,7 +156,7 @@ declare class ViewNavigator<TView extends IAdaptiveCardExtensionView> {
 
 ```typescript
 this.cardNavigator.register(CARD_VIEW_REGISTRY_ID, () => new CardView());
-this.quickLookNavigator.register(QUICK_LOOK_REGISTRY_ID, () => new QuickLookView());
+this.quickViewNavigator.register(QUICK_LOOK_REGISTRY_ID, () => new QuickView());
 ```
 
 > **Note**: Registration must be done before a View is used.
@@ -191,7 +188,7 @@ Additionally there is an optional generic for stateful data the View needs to re
 
 1. `TState` - The properties of the View's generic state interface must be a subset of the properties of the ACE's state interface
 
-> **Note**: SPFx will automatically propogate changes to the ACE's state to each View.
+> **Note**: SPFx will automatically propagate changes to the ACE's state to each View.
 
 The `data` getter is the only method, which must be implemented by a Card View. The return type is
 unique to the parent class of the View.
@@ -205,9 +202,9 @@ If `cardButtons` is not implemented then no buttons will appear on the Card.
 public get cardButtons(): [ICardButton] | [ICardButton, ICardButton] | undefined {
   return [
     {
-      title: strings.QuickLookViewButton,
+      title: strings.QuickViewButton,
       action: {
-        type: 'QuickLook'
+        type: 'QuickView'
       }
     },
     {
@@ -239,9 +236,9 @@ implemented then nothing will happen when the Card is clicked.
 > Change the Card selection to open the Quick Look.
 
 ```typescript
-public get onCardSelection(): IQuickLookButton | IExternalLinkButton | undefined {
+public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined {
   return {
-    type: 'QuickLook',
+    type: 'QuickView',
   };
 }
 ```
@@ -249,16 +246,16 @@ Clicking on the Card will now open the Quick Look.
 
 ### 3.2.3 - Quick Look Views
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/quickLookView/QuickLookView.ts`.
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
-Quick Look Views must extend from `BaseQuickLookView`. There are two optional generics, which can be
+Quick Views must extend from `BaseAdaptiveCardView`. There are two optional generics, which can be
 defined.
 
 1. `TData` - The type returned from the `data` getter method.
 2. `TState` - Similar to the Card View, this is the set of stateful data the View needs to render.
 `TState` must share properties with the ACE's state interface.
 
-A Quick Look View has more control over the Adaptive Card template schema than a Card View. The
+A Quick View has more control over the Adaptive Card template schema than a Card View. The
 `template` getter must return valid Adaptive Card template JSON. SPFx ACEs support Adaptive Card
 templating. The properties on the object returned from the `data` getter will automatically be mapped
 to the bound template slot.
@@ -360,8 +357,8 @@ public get template(): ISPFxAdaptiveCard {
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
-The Quick Look view has two buttons, but the HelloWorld ACE is currently not handling the `Submit`
-action. The `onAction` method is invoked whenver an Adaptive Card Action requires the ACE to do
+The Quick view has two buttons, but the HelloWorld ACE is currently not handling the `Submit`
+action. The `onAction` method is invoked whenever an Adaptive Card Action requires the ACE to do
 something, e.g. `Action.Submit`.
 
 > Override `onAction` to handle the two button clicks.
