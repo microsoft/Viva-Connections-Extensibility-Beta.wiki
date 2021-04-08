@@ -129,7 +129,7 @@ protected renderCard(): string | undefined {
 
 The default Card View, will render using the following properties from the manifest:
 
-- Icon - `officeFabricIconFontName`
+- Icon - `iconImageUrl`
 - Title - `title`
 - Card text - `description`
 
