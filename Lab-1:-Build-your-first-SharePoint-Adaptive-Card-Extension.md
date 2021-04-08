@@ -233,7 +233,7 @@ Clicking on the "Bing" button will open Bing in a new tab.
 
 `onCardSelection` determines what will happen if the Card is clicked. If `onCardSelection` is not
 implemented then nothing will happen when the Card is clicked.
-> Change the Card selection to open the Quick Look.
+> Change the Card selection to open the Quick view.
 
 ```typescript
 public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined {
@@ -242,9 +242,9 @@ public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined
   };
 }
 ```
-Clicking on the Card will now open the Quick Look.
+Clicking on the Card will now open the Quick view.
 
-### 3.2.3 - Quick Look Views
+### 3.2.3 - Quick Views
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
@@ -281,7 +281,7 @@ public get data(): IQuickViewProps {
 
 > **Note**: You must use the updated Adaptive Card binding syntax which uses `$` and brackets.
 
-Remove the icon and subtitle from the Quick Look, and add two buttons.
+Remove the icon and subtitle from the Quick view, and add two buttons.
 
 > Update `IQuickViewProps`
 
@@ -495,7 +495,7 @@ samples at https://adaptivecards.io/samples/.
 After this lab you should be familiar with:
 - Scaffolding an Adaptive Card Extension
 - Registering Views
-- Changing the Card View and Quick Look View
+- Changing the Card View and Quick View
 - Basic action handling
 - Changing the Property Pane
 - Defer loading the Property Pane
