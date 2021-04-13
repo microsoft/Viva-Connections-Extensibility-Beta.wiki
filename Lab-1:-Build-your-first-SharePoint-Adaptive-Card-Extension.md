@@ -186,7 +186,7 @@ to the template.
 
 > **Note**: Card views' Adaptive Card template are fixed and cannot be changed.
 
-Additionally there is an optional generic for stateful data the View needs to render.
+Additionally there two generics for the `properties` and `state` objects shared between the view and the ACE.
 
 1. `TProperties` - The View's properties interface, the same interface used by persisted properties of the ACE (*property bag*).
 2. `TState` - The View's generic state interface, which must be the same as the ACE's state interface
