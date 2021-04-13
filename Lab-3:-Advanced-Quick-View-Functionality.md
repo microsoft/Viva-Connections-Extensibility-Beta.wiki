@@ -1,15 +1,15 @@
 Start with the HelloWorld ACE from Lab 2. The HelloWorld ACE displays either the count of total
-steps or one individual step at a time. Using the Quick Look View, the ACE can show a list of all
+steps or one individual step at a time. Using the Quick view, the ACE can show a list of all
 the steps. Additionally, the ACE can show more details about a particular step if it's selected.
 
-## 1 - Show all items in Quick Look View
+## 1 - Show all items in Quick view
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/quickLookView/QuickLookView.ts`.
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
-> Update the Quick Look View `data` getter.
+> Update the Quick view `data` getter.
 
 ```typescript
-export interface IQuickViewProps {
+export interface IQuickViewData {
   items: IListItem[];
 }
 ```
@@ -22,7 +22,7 @@ public get data(): IQuickViewProps {
 }
 ```
 
-> Update the Quick Look View `template` getter.
+> Update the Quick view `template` getter.
 
 ```typescript
 public get template(): ISPFxAdaptiveCard {
@@ -84,20 +84,20 @@ Once the code is being served, navigate to the hosted Workbench.
 
 > https://{tenant}.sharepoint.com/_layouts/15/workbench.aspx
 
-Open the Toolbox and select your ACE. Click on the Card to open the Quick Look View.
+Open the Toolbox and select your ACE. Click on the Card to open the Quick view.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab3-ace-1.png?raw=true)
 
 Since the `onAction` handler has not been changed to handle the item click, clicking on an item
 does nothing.
 
-## 2 - Create a new Quick Look View
+## 2 - Create a new Quick view
 
-> Create a new file under the `src/adaptiveCardExtensions/helloWorld/quickLookView` folder named
-> `DetailedQuickLook.ts`.
+> Create a new file under the `src/adaptiveCardExtensions/helloWorld/quickView` folder named
+> `DetailedQuickView.ts`.
 
 ```typescript
-import { BaseQuickLookView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
+import { BaseQuickView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
 import { IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
 
 export interface IDetailedViewProps {
@@ -106,7 +106,7 @@ export interface IDetailedViewProps {
   details: string;
 }
 
-export class DetailedView extends BaseQuickLookView<IDetailedViewProps, IHelloWorldAdaptiveCardExtensionState> {
+export class DetailedView extends BaseQuickView<IDetailedViewProps, IHelloWorldAdaptiveCardExtensionState> {
   public get data(): IDetailedViewProps {
     const { description, title } = this.state.items[this.state.currentIndex];
     return {
@@ -171,28 +171,28 @@ export class DetailedView extends BaseQuickLookView<IDetailedViewProps, IHelloWo
 }
 ```
 
-> Register the new Quick Look View
+> Register the new Quick view
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
 ```typescript
-const DETAILED_QUICK_LOOK_REGISTRY_ID: string = 'HelloWorld_DETAILED_QUICK_LOOK';
+const DETAILED_QUICK_VIEW_REGISTRY_ID: string = 'HelloWorld_DETAILED_QUICK_VIEW';
 ```
 
 ```typescript
   public onInit(): Promise<void> {
     // ...
-    this.quickLookNavigator.register(QUICK_LOOK_REGISTRY_ID, () => new QuickLookView());
-    this.quickLookNavigator.register(DETAILED_QUICK_LOOK_REGISTRY_ID, () => new DetailedView());
+    this.quickViewNavigator.register(QUICK_VIEW_REGISTRY_ID, () => new QuickView());
+    this.quickViewNavigator.register(DETAILED_QUICK_VIEW_REGISTRY_ID, () => new DetailedView());
     // ...
   }
 ```
 
 ## 3 - `ViewNavigator`
 
-`this.cardNavigator` and `this.quickLookNavigator` are instances of a `ViewNavigator`.
+`this.cardNavigator` and `this.quickViewNavigator` are instances of a `ViewNavigator`.
 The `ViewNavigator`'s capabilities go beyond only registering new Views. The `ViewNavigator` is a state
-management API for the Card and Quick Look Views. As Views are created, they are automatically pushed
+management API for the Card and Quick views. As Views are created, they are automatically pushed
 onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 
 - `ViewNavigator.push`
@@ -206,7 +206,7 @@ onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
-> Handle when an item is selected from the Detailed Quick Look View.
+> Handle when an item is selected from the Detailed Quick view.
 
 ```typescript
 public onAction(action: IActionArguments): void {
@@ -222,7 +222,7 @@ public onAction(action: IActionArguments): void {
         * Since `setState` is called immediately after, skip the render from
         * calling push by passing `true` as the second argument.
         */
-      this.quickLookNavigator.push(DETAILED_QUICK_LOOK_REGISTRY_ID, true);
+      this.quickViewNavigator.push(DETAILED_QUICK_VIEW_REGISTRY_ID, true);
       this.setState({ currentIndex: newIndex});
       break;
     case 'back':
@@ -230,14 +230,14 @@ public onAction(action: IActionArguments): void {
         * Popping the stack will automatically re-render the ACE with
         * the previous View.
         */
-      this.quickLookNavigator.pop();
+      this.quickViewNavigator.pop();
       break;
   }
 }
 ```
 
-Reload the workbench, click on the Card to open the Quick Look View, and click on an
-item in the Quick Look View.
+Reload the workbench, click on the Card to open the Quick view, and click on an
+item in the Quick view.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab3-detailed.png?raw=true)
 
@@ -249,7 +249,7 @@ When an ACE transitions from one `RenderType` to another, `onRenderTypeChanged` 
 with the previous `RenderType`; `this.renderType` is updated at this point. This can be useful
 for any bookkeeping between the transition.
 
-### 4.1 - Maintain the Card state when opening the Quick Look
+### 4.1 - Maintain the Card state when opening the Quick view
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
@@ -257,24 +257,24 @@ for any bookkeeping between the transition.
 
 ```typescript
 protected onRenderTypeChanged(oldRenderType: RenderType): void {
-  if (oldRenderType === 'QuickLook') {
-    // Reset to the Card state when the Quick Look was opened.
+  if (oldRenderType === 'QuickView') {
+    // Reset to the Card state when the Quick view was opened.
     this.setState({ currentIndex: this._cardIndex });
   } else {
-    // The Quick Look is opened, save the current index.
+    // The Quick view is opened, save the current index.
     this._cardIndex = this.state.currentIndex;
   }
 }
 ```
 
-Reload the workbench. Try opening and closing the Quick Look after clicking on different
+Reload the workbench. Try opening and closing the Quick view after clicking on different
 items. Notice the Card View will remain in the state it was opened.
 
 ## Conclusion
 
 After this lab  you should be familar with:
-- Creating and registering Quick Look Views
+- Creating and registering Quick views
 - Using the `ViewNavigator` for navigation
-- Handling Actions from the Quick Look View
+- Handling Actions from the Quick view
 - Using `onRenderTypeChanged`
-- Advanced Quick Look View manipulation
+- Advanced Quick view manipulation
