@@ -102,7 +102,7 @@ details about deep links can be found [here](https://docs.microsoft.com/en-us/mi
 > Change `onCardSelection` to open a deep link.
 
 ```typescript
-public get onCardSelection(): IQuickLookButton | IExternalLinkButton | undefined {
+public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined {
   return {
     type: 'ExternalLink',
     parameters: {
