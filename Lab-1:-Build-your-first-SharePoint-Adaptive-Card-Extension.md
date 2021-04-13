@@ -53,14 +53,14 @@ Open the Toolbox and select your ACE.
 
 ### 2.1 - Card View
 
-ACEs can render in two distinct ways. The first way an ACE can render is called the `Card View`.
+ACEs can render in two distinct ways. The first way an ACE can render is called the `Card view`.
 When rendered on a Dashboard or a Page, ACEs will always start in this view.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-hw-ace.png?raw=true)
 
 ### 2.2 - Quick View
 
-The second way an ACE can render is called the `Quick View`. When interacted with, ACEs can
+The second way an ACE can render is called the `Quick view`. When interacted with, ACEs can
 launch a larger, customized experience.
 > **Note**: ACE interaction is disabled while in Edit mode. The Workbench or Page must be in
 `Preview` or `Read` mode to interact with the ACE.
@@ -110,8 +110,8 @@ protected renderCard(): string | undefined {
 
 `renderCard` is a `virtual` method, which returns a string identifier to a
 registered View; more on View registration later. This method is invoked during the **initial**
-render of the Card View. If `renderCard` is not overriden,
-then a default Card View will be rendered.
+render of the Card view. If `renderCard` is not overriden,
+then a default Card view will be rendered.
 
 > Comment out `renderCard` and see what happens.
 
@@ -127,13 +127,13 @@ protected renderCard(): string | undefined {
 
 > Uncomment out `renderCard`.
 
-The default Card View, will render using the following properties from the manifest:
+The default Card view, will render using the following properties from the manifest:
 
 - Icon - `iconImageUrl`
 - Title - `title`
 - Card text - `description`
 
-> **Note**: Unlike with the Card View, there is no default Quick View.
+> **Note**: Unlike with the Card view, there is no default Quick view.
 
 ### 3.2.1 - View registration
 For a View to be used it must be registered with its respective `ViewNavigator`.
@@ -167,7 +167,7 @@ this.quickViewNavigator.register(QUICK_VIEW_REGISTRY_ID, () => new QuickView());
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
 
-Card Views must extend from these base classes:
+Card views must extend from these base classes:
 
 - `BaseBasicCardView`
 
@@ -184,7 +184,7 @@ Card Views must extend from these base classes:
 Each of these Views will render differently and have different constraints on what data can be provided
 to the template.
 
-> **Note**: Card Views' Adaptive Card template are fixed and cannot be changed.
+> **Note**: Card views' Adaptive Card template are fixed and cannot be changed.
 
 Additionally there is an optional generic for stateful data the View needs to render.
 
@@ -192,7 +192,7 @@ Additionally there is an optional generic for stateful data the View needs to re
 
 > **Note**: SPFx will automatically propagate changes to the ACE's state to each View.
 
-The `data` getter is the only method, which must be implemented by a Card View. The return type is
+The `data` getter is the only method, which must be implemented by a Card view. The return type is
 unique to the parent class of the View.
 
 `cardButtons` determines how many buttons appear on the Card and what action to perform when clicked.
@@ -258,14 +258,14 @@ Clicking on the Card will now open the Quick view.
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
-Quick Views must extend from `BaseAdaptiveCardView`. There are two optional generics, which can be
+Quick views must extend from `BaseAdaptiveCardView`. There are two optional generics, which can be
 defined.
 
 1. `TData` - The type returned from the `data` getter method.
-2. `TState` - Similar to the Card View, this is the set of stateful data the View needs to render.
+2. `TState` - Similar to the Card view, this is the set of stateful data the View needs to render.
 `TState` must share properties with the ACE's state interface.
 
-A Quick View has more control over the Adaptive Card template schema than a Card View. The
+A Quick View has more control over the Adaptive Card template schema than a Card view. The
 `template` getter must return valid Adaptive Card template JSON. SPFx ACEs support Adaptive Card
 templating. The properties on the object returned from the `data` getter will automatically be mapped
 to the bound template slot.
@@ -425,11 +425,11 @@ Every ACE has three default properties, which can be configured in the Property 
 2. Icon
 3. Card Size
 
-Card Views are designed to automatically work across all card sizes. Aside from specifying
+Card views are designed to automatically work across all card sizes. Aside from specifying
 a default card size, ACEs cannot control this property.
 
 However, if an ACE wants finer control over its title and icon the ACE can override the default
-behavior by returning a `title` and/or `iconProperty` property from the Card View `data` getter.
+behavior by returning a `title` and/or `iconProperty` property from the Card view `data` getter.
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
 
@@ -505,7 +505,7 @@ samples at https://adaptivecards.io/samples/.
 After this lab you should be familiar with:
 - Scaffolding an Adaptive Card Extension
 - Registering Views
-- Changing the Card View and Quick View
+- Changing the Card view and Quick view
 - Basic action handling
 - Changing the Property Pane
 - Defer loading the Property Pane
