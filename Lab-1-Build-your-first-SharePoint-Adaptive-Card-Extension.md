@@ -309,7 +309,7 @@ export interface IQuickViewData {
 ```typescript
 public get data(): IQuickViewData {
   return {
-    title: this.properties.title,
+    title: strings.Title,
     description: this.state.description
   };
 }
@@ -392,7 +392,7 @@ public onAction(action: IActionArguments): void {
 }
 ```
 
-Clicking on either button will now set the state's `description` to the `data.message` value, causing a re-render. The Quick view's Adaptive Card should now display this message, since its template binds to `description`.
+Clicking on either button will now set the state's `description` to the `data.message` value, causing a re-render (more on this later). The Quick view's Adaptive Card will now display this message, since its template binds to `description`.
 
 ### 3.4 - Property Pane
 
@@ -412,42 +412,37 @@ to separate the Property Pane specific code into its own JS file, which can then
 In addition to returning the Property Pane configuration, the `HelloWorldPropertyPane` class be used
 to encapsulate all your `Edit` mode logic.
 
-### 3.4.1 - Default Properties
+### 3.4.1 - Properties
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-default-config.png?raw=true)
 
-Every ACE has three default properties, which can be configured in the Property Pane:
-
-1. Title
-2. Icon
-3. Card Size
-
-Card views are designed to automatically work across all card sizes. Aside from specifying
+> **NOTE**: Card views are designed to automatically work across all card sizes. Aside from specifying
 a default card size, ACEs cannot control this property.
 
-However, if an ACE wants finer control over its title and icon the ACE can override the default
-behavior by returning a `title` and/or `iconProperty` property from the Card view `data` getter.
+Other than the `Card size` field, the scaffolded ACE has three configurable fields, which are defined in `getPropertyPaneConfiguration`:
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
+1. `title`
+2. `iconProperty`
+3. `description`
 
-> Change the icon to balloons.
+The `title` and `iconProperty` properties are used in the ACE's `title` and `iconProperty` getters, respectively, to configure the card's title and icon: 
 
 ```typescript
-public get data(): IPrimaryTextCardParameters {
-  return {
-    iconProperty: 'Balloons',
-    primaryText: strings.PrimaryText,
-    description: this.state.description
-  };
+public get title(): string {
+  return this.properties.title;
+}
+
+protected get iconProperty(): string {
+  return this.properties.iconProperty || require('./assets/sharepointlogo.png');
 }
 ```
+Similarly, there is a `description` getter, which could be overriden to configure the card's description.
 
-Since an `iconProperty` value in the `data` getter is specified, there will not be a default Property
-Pane field for the icon. An explicit Property Pane field would need to added to
-`getPropertyPaneConfiguration` if the ACE wanted the `iconProperty` to be configurable. `title` behaves
-identically.
-
-![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-config-no-icon.png?raw=true)
+```typescript
+protected get description(): string {
+  return this.properties.description;
+}
+```
 
 ### 3.5 - Re-rendering
 
@@ -456,11 +451,14 @@ identically.
 In the HelloWorld example, when the `description` field in the Property Pane is changed the ACE will
 re-render with the updated value. This is achieved through calling `setState`.
 
+> Update the `onPropertyPaneFieldChanged` method to set state if the description property was changed.
 ```typescript
 protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
-  this.setState({
-    description: newValue
-  });
+  if (propertyPath === 'description') {
+    this.setState({
+      description: newValue
+    });
+  }
 }
 ```
 
@@ -484,7 +482,9 @@ public onInit(): Promise<void> {
 ```
 
 Unlike with `properties`, `state` is not persisted past the current session and should only be used for
-ephemeral View state. However, it is likely there will be overlap between the two objects.
+ephemeral View state.
+
+> **Note:** Maintaining a copy of the `description` property in the state was done for instructional purposes. The ACE's views have access to the ACE `properties`, such that the Card's view `description` could be defined more simply by referencing `this.properties.description` in the ACE's `description` getter or the view's `data` getter. 
 
 ## 4 - Card designer
 
