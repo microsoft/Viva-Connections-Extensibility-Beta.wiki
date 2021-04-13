@@ -87,17 +87,16 @@ public onInit(): Promise<void> {
 ```typescript
 public get data(): IPrimaryTextCardParameters {
   return {
-    iconProperty: 'Balloons',
     primaryText: strings.PrimaryText,
     description: ''
   };
 }
 ```
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/quickLookView/QuickLookView.ts`.
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
 ```typescript
-public get data(): IQuickViewProps {
+public get data(): IQuickViewData {
   return {
     title: strings.Title,
     description: ''
@@ -242,7 +241,7 @@ interface IMediumCardViewState {
 
 // Extend from BaseBasicCardView
 export class MediumCardView extends BaseBasicCardView<IMediumCardViewState> {
-  // Use the Card button to open the Quick Look View
+  // Use the Card button to open the Quick View
   public get cardButtons(): [ICardButton] {
     return [
       {
