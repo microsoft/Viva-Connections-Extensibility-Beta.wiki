@@ -479,10 +479,10 @@ public onInit(): Promise<void> {
 Unlike with `properties`, `state` is not persisted past the current session and should only be used for
 ephemeral View state. However, it is likely there will be overlap between the two objects.
 
-## 4 - Static ACE Card
+## 4 - Card designer
 
-The Static ACE Card is a first-party ACE, which can be used to prototype different static
-layouts or behaviors for your ACE. Add the Static ACE and use the Property Pane to change its
+The Card designer is a first-party ACE, which can be used to prototype different static
+layouts or behaviors for your ACE. Add the "Card designer" from the toolbox and use the Property Pane to change its
 look and feel.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-static-ace.png?raw=true)
@@ -501,4 +501,4 @@ After this lab you should be familiar with:
 - Defer loading the Property Pane
 - How to use `state`
 - Difference between `properties` and `state`
-- Static ACE Card
+- Card designer
