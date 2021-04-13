@@ -141,22 +141,24 @@ For a View to be used it must be registered with its respective `ViewNavigator`.
 ```typescript
 declare class ViewNavigator<TView extends IAdaptiveCardExtensionView> {
   /**
-    * Registers a new View.
-    *
-    * @remarks `initializer` must return an instance of an {@link IAdaptiveCardExtensionView}.
-    *
-    * @remarks `initializer` is not called until `id` is pushed onto the View stack.
-    *
-    * @param id - Unique identifier for the Card View.
-    * @param initializer - Function that returns a new Card View, which is only called if no Card View with the id already exists.
-    */
+   * Registers a new view.
+   *
+   * @remarks `initializer` must return an instance of a {@link BaseView}.
+   *
+   * @remarks `initializer` is not called until `id` is pushed onto the view stack.
+   *
+   * @remarks A View with a given `id` is only initialized once, and the instance is reused if it is pushed more than once
+   *
+   * @param id - Unique identifier for the view.
+   * @param initializer - Function that returns a new view, which is only called if no view with the `id` already exists.
+   */
   register(id: string, initializer: () => TView): void;
 }
 ```
 
 ```typescript
 this.cardNavigator.register(CARD_VIEW_REGISTRY_ID, () => new CardView());
-this.quickViewNavigator.register(QUICK_LOOK_REGISTRY_ID, () => new QuickView());
+this.quickViewNavigator.register(QUICK_VIEW_REGISTRY_ID, () => new QuickView());
 ```
 
 > **Note**: Registration must be done before a View is used.
