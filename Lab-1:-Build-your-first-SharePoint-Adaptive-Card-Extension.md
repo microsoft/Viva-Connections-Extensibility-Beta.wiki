@@ -293,13 +293,12 @@ public get data(): IQuickViewData {
 
 > **Note**: You must use the updated Adaptive Card binding syntax which uses `$` and brackets.
 
-Remove the icon and subtitle from the Quick view, and add two buttons.
+Remove the `subTitle` property from the Quick view, and add two buttons.
 
 > Update `IQuickViewData`
 
 ```typescript
 export interface IQuickViewData {
-  iconProperty: string;
   title: string;
   description: string;
 }
@@ -310,8 +309,7 @@ export interface IQuickViewData {
 ```typescript
 public get data(): IQuickViewData {
   return {
-    iconProperty: 'ActionCenter',
-    title: strings.Title,
+    title: this.properties.title,
     description: this.state.description
   };
 }
@@ -384,18 +382,17 @@ public onAction(action: IActionArguments): void {
     const { id, message } = action.data;
     switch (id) {
       case 'button1':
-        alert(message);
-        break;
       case 'button2':
-        alert(message);
+        this.setState({
+          description: message
+        })
         break;
     }
   }
 }
 ```
 
-Clicking on either button will now launch an alert with the `data.message` value as defined in the
-`template` getter.
+Clicking on either button will now set the state's `description` to the `data.message` value, causing a re-render. The Quick view's Adaptive Card should now display this message, since its template binds to `description`.
 
 ### 3.4 - Property Pane
 
