@@ -317,49 +317,49 @@ public get data(): IQuickViewData {
 }
 ```
 
-> Update `template`.
+> **Note:** In its `template` getter, the ACE you generated returns the JSON from a file. The Adaptive Card template can also be defined in Typescript.
 
-```typescript
-public get template(): ISPFxAdaptiveCard {
-  return {
-    schema: 'http://adaptivecards.io/schemas/adaptive-card.json',
-    type: 'AdaptiveCard',
-    version: '1.2',
-    body: [
-      {
-        type: 'TextBlock',
-        weight: 'Bolder',
-        text: '${title}'
-      },
-      {
-        type: 'TextBlock',
-        text: '${description}',
-        wrap: true
-      },
-      {
-        type: 'ActionSet',
-        actions: [
-          {
-            type: 'Action.Submit',
-            title: 'Button One',
-            style: 'positive',
-            data: {
-              id: 'button1',
-              message: 'Clicked Button One'
-            }
-          },
-          {
-            type: 'Action.Submit',
-            title: 'Button Two',
-            data: {
-              id: 'button2',
-              message: 'Clicked Button Two'
-            }
+> Update `src/adaptiveCardExtensions/helloWorld/quickView/template/QuickViewTemplate.json`.
+
+```json
+{
+  "schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.2",
+  "body": [
+    {
+      "type": "TextBlock",
+      "weight": "Bolder",
+      "text": "${title}"
+    },
+    {
+      "type": "TextBlock",
+      "text": "${description}",
+      "wrap": true
+    },
+    {
+      "type": "ActionSet",
+      "actions": [
+        {
+          "type": "Action.Submit",
+          "title": "Button One",
+          "style": "positive",
+          "data": {
+            "id": "button1",
+            "message": "Clicked Button One"
           }
-        ]
-      }
-    ]
-  };
+        },
+        {
+          "type": "Action.Submit",
+          "title": "Button Two",
+          "data": {
+            "id": "button2",
+            "message": "Clicked Button Two"
+          }
+        }
+      ]
+    }
+  ]
 }
 ```
 
