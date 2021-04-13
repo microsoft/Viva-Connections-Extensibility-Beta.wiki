@@ -234,7 +234,7 @@ import {
   IBasicCardParameters,
   ICardButton
 } from '@microsoft/sp-adaptive-card-extension-base';
-import { IListItem } from '../HelloWorldAdaptiveCardExtension';
+import { IListItem, QUICK_VIEW_REGISTRY_ID  } from '../HelloWorldAdaptiveCardExtension';
 
 interface IMediumCardViewState {
   items: IListItem[];
@@ -248,7 +248,10 @@ export class MediumCardView extends BaseBasicCardView<IMediumCardViewState> {
       {
         title: 'View All',
         action: {
-          type: 'QuickLook'
+          type: 'QuickView',
+          parameters: {
+            view: QUICK_VIEW_REGISTRY_ID
+          }    
         }
       }
     ];
@@ -306,14 +309,14 @@ Reload the Workbench.
 
 ## 4 - Large Card interactivity
 
-ACE Card Views can be interacted with. The buttons could invoke REST APIs or be used to
-interact with the Card. Change the Large Card View to iterate through the List items.
+ACE Card views can be interacted with. The buttons could invoke REST APIs or be used to
+interact with the Card. Change the Large Card view to iterate through the List items.
 
 ### 4.2 - Previous / Next buttons
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
 
-The buttons on the Card View can be dynamic based on the current state of the ACE.
+The buttons on the Card view can be dynamic based on the current state of the ACE.
 
 ```typescript
 public get cardButtons(): [ICardButton] | [ICardButton, ICardButton] {
@@ -351,18 +354,18 @@ public get cardButtons(): [ICardButton] | [ICardButton, ICardButton] {
 }
 ```
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
-
 > Update the state when a button is clicked.
 
 ```typescript
 public onAction(action: IActionArguments): void {
-  const { id, op } = action.args.data;
-  switch (id) {
-    case 'previous':
-    case 'next':
+  if (action.type === 'Submit') {
+    const { id, op } = action.data;
+    switch (id) {
+      case 'previous':
+      case 'next':
       this.setState({ currentIndex: this.state.currentIndex + op });
       break;
+    }
   }
 }
 ```
@@ -377,9 +380,9 @@ Reload the Workbench.
 
 ## Conclusion
 
-After this lab you should be familar with:
+After this lab you should be familiar with:
 - Changing the default `properties` of an ACE
 - Changing the ACE `properties`/`state` interfaces
-- Creating and registering Card Views
-- Conditionally rendering Card View elements
-- Advanced Card View manipulation
+- Creating and registering Card views
+- Conditionally rendering Card view elements
+- Advanced Card view manipulation
