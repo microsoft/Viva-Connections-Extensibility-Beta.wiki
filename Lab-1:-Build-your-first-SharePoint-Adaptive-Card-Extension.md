@@ -196,6 +196,8 @@ unique to the parent class of the View.
 `cardButtons` determines how many buttons appear on the Card and what action to perform when clicked.
 If `cardButtons` is not implemented then no buttons will appear on the Card.
 
+> **Note**: Whereas the initial Card view is specified in the ACE's `renderCard` method, the initial Quick view is specified as part of a button's action `parameters`. This allows two buttons to potentially open different views.
+
 > Add a second button.
 
 ```typescript
