@@ -161,7 +161,7 @@ this.cardNavigator.register(CARD_VIEW_REGISTRY_ID, () => new CardView());
 this.quickViewNavigator.register(QUICK_VIEW_REGISTRY_ID, () => new QuickView());
 ```
 
-> **Note**: Registration must be done before a View is used.
+> **Note**: Registration must be done before a View is used. This could be done in the constructor or `onInit`.
 
 ### 3.2.2 - Card Views
 
@@ -188,7 +188,8 @@ to the template.
 
 Additionally there is an optional generic for stateful data the View needs to render.
 
-1. `TState` - The View's generic state interface, which must be the same as the ACE's state interface
+1. `TProperties` - The View's properties interface, the same interface used by persisted properties of the ACE (*property bag*).
+2. `TState` - The View's generic state interface, which must be the same as the ACE's state interface
 
 > **Note**: SPFx will automatically propagate changes to the ACE's state to each View.
 
@@ -262,7 +263,8 @@ Quick views must extend from `BaseAdaptiveCardView`. There are two optional gene
 defined.
 
 1. `TData` - The type returned from the `data` getter method.
-2. `TState` - Similar to the Card view, this is the set of stateful data the View needs to render.
+2. `TProperties` - Similar to the Quick view, this is the same interface used by persisted properties of the ACE (*property bag*).
+3. `TState` - Similar to the Card view, this is the set of stateful data the View needs to render.
 `TState` must share properties with the ACE's state interface.
 
 A Quick View has more control over the Adaptive Card template schema than a Card view. The
