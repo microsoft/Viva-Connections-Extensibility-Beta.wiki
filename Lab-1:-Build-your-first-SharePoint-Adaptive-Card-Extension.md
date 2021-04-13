@@ -186,7 +186,7 @@ to the template.
 
 Additionally there is an optional generic for stateful data the View needs to render.
 
-1. `TState` - The properties of the View's generic state interface must be a subset of the properties of the ACE's state interface
+1. `TState` - The View's generic state interface, which must be the same as the ACE's state interface
 
 > **Note**: SPFx will automatically propagate changes to the ACE's state to each View.
 
@@ -204,7 +204,10 @@ public get cardButtons(): [ICardButton] | [ICardButton, ICardButton] | undefined
     {
       title: strings.QuickViewButton,
       action: {
-        type: 'QuickView'
+        type: 'QuickView',
+        parameters: {
+          view: QUICK_VIEW_REGISTRY_ID
+        }
       }
     },
     {
@@ -239,6 +242,9 @@ implemented then nothing will happen when the Card is clicked.
 public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined {
   return {
     type: 'QuickView',
+    parameters: {
+      view: QUICK_VIEW_REGISTRY_ID
+    }
   };
 }
 ```
