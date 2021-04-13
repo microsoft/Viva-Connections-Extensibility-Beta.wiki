@@ -210,28 +210,30 @@ onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 
 ```typescript
 public onAction(action: IActionArguments): void {
-  const { id, newIndex, op } = action.args.data;
-  switch (id) {
-    case 'previous':
-    case 'next':
-      this.setState({ currentIndex: this.state.currentIndex + op });
-      break;
-    case 'selectAction':
-      /*
-        * Pushing a new View on the stack will re-render the ACE.
-        * Since `setState` is called immediately after, skip the render from
-        * calling push by passing `true` as the second argument.
-        */
-      this.quickViewNavigator.push(DETAILED_QUICK_VIEW_REGISTRY_ID, true);
-      this.setState({ currentIndex: newIndex});
-      break;
-    case 'back':
-      /*
-        * Popping the stack will automatically re-render the ACE with
-        * the previous View.
-        */
-      this.quickViewNavigator.pop();
-      break;
+  if (action.type === 'Submit') {
+    const { id, newIndex, op } = action.data;
+    switch (id) {
+      case 'previous':
+      case 'next':
+        this.setState({ currentIndex: this.state.currentIndex + op });
+        break;
+      case 'selectAction':
+        /*
+          * Pushing a new View on the stack will re-render the ACE.
+          * Since `setState` is called immediately after, skip the render from
+          * calling push by passing `true` as the second argument.
+          */
+        this.quickViewNavigator.push(DETAILED_QUICK_VIEW_REGISTRY_ID, true);
+        this.setState({ currentIndex: newIndex});
+        break;
+      case 'back':
+        /*
+          * Popping the stack will automatically re-render the ACE with
+          * the previous View.
+          */
+        this.quickViewNavigator.pop();
+        break;
+    }  
   }
 }
 ```
