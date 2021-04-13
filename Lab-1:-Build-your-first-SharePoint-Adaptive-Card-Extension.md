@@ -271,7 +271,7 @@ to the bound template slot.
 For example, `${description}` is bound to `this.state.description`.
 
 ```typescript
-public get data(): IQuickViewProps {
+public get data(): IQuickViewData {
   return {
     // ...
     description: this.state.description
@@ -291,10 +291,10 @@ public get data(): IQuickViewProps {
 
 Remove the icon and subtitle from the Quick view, and add two buttons.
 
-> Update `IQuickViewProps`
+> Update `IQuickViewData`
 
 ```typescript
-export interface IQuickViewProps {
+export interface IQuickViewData {
   iconProperty: string;
   title: string;
   description: string;
@@ -304,7 +304,7 @@ export interface IQuickViewProps {
 > Update `data`.
 
 ```typescript
-public get data(): IQuickViewProps {
+public get data(): IQuickViewData {
   return {
     iconProperty: 'ActionCenter',
     title: strings.Title,
