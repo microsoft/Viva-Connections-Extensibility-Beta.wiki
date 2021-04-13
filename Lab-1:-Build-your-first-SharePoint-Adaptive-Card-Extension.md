@@ -367,31 +367,29 @@ public get template(): ISPFxAdaptiveCard {
 
 ### 3.3 - Action handlers
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+Actions are handled by the views in which they are defined.
 
-The Quick view has two buttons, but the HelloWorld ACE is currently not handling the `Submit`
-action. The `onAction` method is invoked whenever an Adaptive Card Action requires the ACE to do
-something, e.g. `Action.Submit`.
+The Quick view has two buttons, but the view is currently not handling the `Submit`
+action. The `onAction` method is invoked whenever an Adaptive Card Action is executed, e.g. `Action.Submit`.
 
-> Override `onAction` to handle the two button clicks.
+> In `QuickView.ts`, override `onAction` to handle the two button clicks.
 
 ```typescript
-import {
-  BaseAdaptiveCardExtension,
-  IActionArguments
-} from '@microsoft/sp-adaptive-card-extension-base';
+import { ISPFxAdaptiveCard, BaseAdaptiveCardView, IActionArguments } from '@microsoft/sp-adaptive-card-extension-base';
 ```
 
 ```typescript
 public onAction(action: IActionArguments): void {
-  const { id, message } = action.args.data;
-  switch (id) {
-    case 'button1':
-      alert(message);
-      break;
-    case 'button2':
-      alert(message);
-      break;
+  if (action.type === 'Submit') {
+    const { id, message } = action.data;
+    switch (id) {
+      case 'button1':
+        alert(message);
+        break;
+      case 'button2':
+        alert(message);
+        break;
+    }
   }
 }
 ```
