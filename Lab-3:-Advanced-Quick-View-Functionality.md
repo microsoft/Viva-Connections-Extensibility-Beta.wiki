@@ -15,7 +15,7 @@ export interface IQuickViewData {
 ```
 
 ```typescript
-public get data(): IQuickViewProps {
+public get data(): IQuickViewData {
   return {
     items: this.state.items
   };
