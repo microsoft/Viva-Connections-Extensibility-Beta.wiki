@@ -98,16 +98,20 @@ does nothing.
 
 ```typescript
 import { BaseQuickView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
-import { IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
+import { IHelloWorldAdaptiveCardExtensionProps, IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
 
-export interface IDetailedViewProps {
+export interface IDetailedViewData {
   title: string;
   description: string;
   details: string;
 }
 
-export class DetailedView extends BaseQuickView<IDetailedViewProps, IHelloWorldAdaptiveCardExtensionState> {
-  public get data(): IDetailedViewProps {
+export class DetailedView extends BaseAdaptiveCardView<
+  IHelloWorldAdaptiveCardExtensionProps,
+  IHelloWorldAdaptiveCardExtensionState,
+  IQuickViewData
+> {
+  public get data(): IDetailedViewData {
     const { description, title } = this.state.items[this.state.currentIndex];
     return {
       description,
