@@ -5,7 +5,7 @@
   ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-empty-list.png?raw=true)
 
 3. Create a few items:
-    - Title = Step 1, Description = Attend DevKitchen
+    - Title = Step 1, Description = Use AdaptiveCardExtensions
     - Title = Step 2, Description = ???
     - Title = Step 3, Description = SPFx 🚀 🌝
 4. Get the list id
