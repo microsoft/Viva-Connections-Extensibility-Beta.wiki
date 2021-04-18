@@ -43,7 +43,10 @@ export interface IHelloWorldAdaptiveCardExtensionProps {
   "preconfiguredEntries": [{
     // ...
     "properties": {
-      "listId": "{List ID from the previous step}"
+      "title": "HelloWorld",
+      "description": "HelloWorld description",
+      "iconProperty": "", // Default to sharepointlogo
+      "listId": ""
     }
   }]
 ```
