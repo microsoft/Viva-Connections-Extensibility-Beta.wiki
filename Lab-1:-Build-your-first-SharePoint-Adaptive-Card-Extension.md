@@ -289,14 +289,14 @@ public get data(): IQuickViewData {
 
 > **Note**: You must use the updated Adaptive Card binding syntax which uses `$` and brackets.
 
-Remove the `subTitle` property from the Quick view, and add two buttons.
+Remove the `description` property from the Quick view data, and add two buttons.
 
 > Update `IQuickViewData`
 
 ```typescript
 export interface IQuickViewData {
   title: string;
-  description: string;
+  subTitle: string;
 }
 ```
 
@@ -305,13 +305,51 @@ export interface IQuickViewData {
 ```typescript
 public get data(): IQuickViewData {
   return {
-    title: strings.Title,
-    description: this.state.description
+    subTitle: this.state.subTitle,
+    title: strings.Title
   };
 }
 ```
 
-> **Note:** In its `template` getter, the ACE you generated returns the object from a JSON file.
+> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`
+
+Update `IHelloWorldAdaptiveCardExtensionState`, `onInit`, and `onPropertyPaneFieldChanged`
+
+```typescript
+export interface IHelloWorldAdaptiveCardExtensionState {
+  subTitle: string;
+}
+```
+
+```typescript
+public onInit(): Promise<void> {
+  this.state = {
+    subTitle: 'No button clicked'
+  };
+  // ...
+}
+```
+
+```typescript
+protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
+
+}
+```
+
+Remove the reference to `this.state.description` from the Card view
+
+> Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
+
+```typescript
+public get data(): IPrimaryTextCardParameters {
+  return {
+    primaryText: strings.PrimaryText,
+    description: this.properties.description
+  };
+}
+```
+
+> **Note:** In its `template` getter, the Quick view of the ACE you generated returns the object from a JSON file.
 
 > Update `src/adaptiveCardExtensions/helloWorld/quickView/template/QuickViewTemplate.json`.
 
@@ -328,7 +366,7 @@ public get data(): IQuickViewData {
     },
     {
       "type": "TextBlock",
-      "text": "${description}",
+      "text": "${subTitle}",
       "wrap": true
     },
     {
@@ -380,7 +418,7 @@ public onAction(action: IActionArguments): void {
       case 'button1':
       case 'button2':
         this.setState({
-          description: message
+          subTitle: message
         })
         break;
     }
@@ -388,7 +426,7 @@ public onAction(action: IActionArguments): void {
 }
 ```
 
-Clicking on either button will now set the state's `description` to the `data.message` value, causing a re-render (more on this later). The Quick view's Adaptive Card will now display this message, since its template binds to `description`.
+Clicking on either button will now set the state's `subTitle` to the `data.message` value, causing a re-render (more on this later). The Quick view's Adaptive Card will now display this message, since its template binds to `subTitle`.
 
 ### 3.4 - Property Pane
 
@@ -427,38 +465,38 @@ The `title` and `iconProperty` properties are used in the ACE's `title` and `ico
 public get title(): string {
   return this.properties.title;
 }
+```
+> **Note**: The `title` value is used to edit the title of the Property Pane. 
 
+```typescript
 protected get iconProperty(): string {
   return this.properties.iconProperty || require('./assets/sharepointlogo.png');
 }
 ```
-Similarly, there is a `description` getter, which could be overriden to configure the card's description.
+> **Note**: The `iconProperty` value is the URL of the icon used by Card views, by default. 
 
-```typescript
-protected get description(): string {
-  return this.properties.description;
-}
-```
 
 ### 3.5 - Re-rendering
 
+Re-rendering happens when a property is updated in the PropertyPane or if `setState` is called.
+
+> Update the Property Pane "Description Field" value. This will update the description of the Card.
+
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
-In the HelloWorld example, when the `description` field in the Property Pane is changed the ACE will
-re-render with the updated value. This is achieved through calling `setState`.
+As a trivial example, update the `subTitle` value `description` is updated during `onPropertyPaneFieldChanged`
 
-> Update the `onPropertyPaneFieldChanged` method to set state if the description property was changed.
 ```typescript
 protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
   if (propertyPath === 'description') {
     this.setState({
-      description: newValue
+      subTitle: newValue
     });
   }
 }
 ```
 
-Passing `setState` a `Partial<TState>` object will update all Views with the new values.
+Passing `setState` a `Partial<TState>` object will update all Views with the new values. Updating the "Description Field" in the Property Pane will now update the `subTitle` displayed on the Quick view.
 
 > **Note**: If no value or identical values are passed, a re-render will still occur.
 
@@ -471,7 +509,7 @@ or as a result of some user action.
 ```typescript
 public onInit(): Promise<void> {
   this.state = {
-    description: this.properties.description
+    subTitle: 'No button clicked'
   };
   // ...
 }
@@ -480,7 +518,7 @@ public onInit(): Promise<void> {
 Unlike with `properties`, `state` is not persisted past the current session and should only be used for
 ephemeral View state.
 
-> **Note:** Maintaining a copy of the `description` property in the state was done for instructional purposes. The ACE's views have access to the ACE `properties`, such that the Card's view `description` could be defined more simply by referencing `this.properties.description` in the ACE's `description` getter or the view's `data` getter. 
+> **Note:** The scaffolded AdaptiveCardExtension maintains a  `description` property in the `state` object. This is obsolete, since the AdaptiveCardExtension and all its views can simply reference the `description` stored in `properties`. 
 
 ## 4 - Card designer
 
