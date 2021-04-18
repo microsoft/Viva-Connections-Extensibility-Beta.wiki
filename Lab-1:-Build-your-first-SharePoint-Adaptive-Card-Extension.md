@@ -464,7 +464,7 @@ public get title(): string {
   return this.properties.title;
 }
 ```
-> **Note**: The `title` value is used to edit the title of the Property Pane. 
+> **Note**: The `title` value is used in the title of the Property Pane and the title displayed on the Card. 
 
 ```typescript
 protected get iconProperty(): string {
