@@ -97,7 +97,7 @@ does nothing.
 > `DetailedQuickView.ts`.
 
 ```typescript
-import { BaseQuickView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
+import { BaseAdaptiveCardView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
 import { IHelloWorldAdaptiveCardExtensionProps, IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
 
 export interface IDetailedViewData {
@@ -109,7 +109,7 @@ export interface IDetailedViewData {
 export class DetailedView extends BaseAdaptiveCardView<
   IHelloWorldAdaptiveCardExtensionProps,
   IHelloWorldAdaptiveCardExtensionState,
-  IQuickViewData
+  IDetailedViewData
 > {
   public get data(): IDetailedViewData {
     const { description, title } = this.state.items[this.state.currentIndex];
@@ -180,7 +180,7 @@ export class DetailedView extends BaseAdaptiveCardView<
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
 ```typescript
-const DETAILED_QUICK_VIEW_REGISTRY_ID: string = 'HelloWorld_DETAILED_QUICK_VIEW';
+export const DETAILED_QUICK_VIEW_REGISTRY_ID: string = 'HelloWorld_DETAILED_QUICK_VIEW';
 ```
 
 ```typescript
@@ -208,40 +208,36 @@ onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 
 ### 3.1 - Navigate between Views
 
-> Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`
 
-> Handle when an item is selected from the Detailed Quick view.
+> Handle when an item is selected from the Quick view.
 
 ```typescript
 public onAction(action: IActionArguments): void {
   if (action.type === 'Submit') {
-    const { id, newIndex, op } = action.data;
-    switch (id) {
-      case 'previous':
-      case 'next':
-        this.setState({ currentIndex: this.state.currentIndex + op });
-        break;
-      case 'selectAction':
-        /*
-          * Pushing a new View on the stack will re-render the ACE.
-          * Since `setState` is called immediately after, skip the render from
-          * calling push by passing `true` as the second argument.
-          */
-        this.quickViewNavigator.push(DETAILED_QUICK_VIEW_REGISTRY_ID, true);
-        this.setState({ currentIndex: newIndex});
-        break;
-      case 'back':
-        /*
-          * Popping the stack will automatically re-render the ACE with
-          * the previous View.
-          */
-        this.quickViewNavigator.pop();
-        break;
+    const { id, newIndex } = action.data;
+    if (id === 'selectAction') {
+      this.quickViewNavigator.push(DETAILED_QUICK_VIEW_REGISTRY_ID, true);
+      this.setState({ currentIndex: newIndex});
     }  
   }
 }
 ```
 
+> Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/DetailedQuickView.ts`
+
+> Handle when the Detailed Quick view's back button is clicked
+
+```typescript
+public onAction(action: IActionArguments): void {
+  if (action.type === 'Submit') {
+    const { id } = action.data;
+    if (id === 'back') {
+      this.quickViewNavigator.pop();
+    }  
+  }
+}
+```
 Reload the workbench, click on the Card to open the Quick view, and click on an
 item in the Quick view.
 
@@ -278,7 +274,7 @@ items. Notice the Card View will remain in the state it was opened.
 
 ## Conclusion
 
-After this lab  you should be familar with:
+After this lab  you should be familiar with:
 - Creating and registering Quick views
 - Using the `ViewNavigator` for navigation
 - Handling Actions from the Quick view
