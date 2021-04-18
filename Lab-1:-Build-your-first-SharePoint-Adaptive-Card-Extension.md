@@ -189,7 +189,7 @@ Additionally there two generics for the `properties` and `state` objects shared 
 
 > **Note**: SPFx will automatically propagate changes to the ACE's state to each View.
 
-The `data` getter is the only method, which must be implemented by a Card view. The return type is
+The `data` getter is the only method which must be implemented by a Card view. The return type is
 unique to the parent class of the View.
 
 `cardButtons` determines how many buttons appear on the Card and what action to perform when clicked.
