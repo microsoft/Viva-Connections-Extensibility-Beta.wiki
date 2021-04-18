@@ -484,7 +484,7 @@ Re-rendering happens when a property is updated in the PropertyPane or if `setSt
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
-As a trivial example, update the `subTitle` value `description` is updated during `onPropertyPaneFieldChanged`
+As a trivial example, update the `subTitle` value when the `description` is updated during `onPropertyPaneFieldChanged`
 
 ```typescript
 protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
