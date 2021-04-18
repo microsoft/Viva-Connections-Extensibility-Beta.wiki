@@ -311,7 +311,7 @@ public get data(): IQuickViewData {
 }
 ```
 
-> **Note:** In its `template` getter, the ACE you generated returns the JSON from a file. The Adaptive Card template can also be defined in Typescript.
+> **Note:** In its `template` getter, the ACE you generated returns the object from a JSON file.
 
 > Update `src/adaptiveCardExtensions/helloWorld/quickView/template/QuickViewTemplate.json`.
 
