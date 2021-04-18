@@ -28,6 +28,9 @@ Start with the HelloWorld ACE from Lab 1. Make the following updates in preparat
 
 ```typescript
 export interface IHelloWorldAdaptiveCardExtensionProps {
+  title: string;
+  description: string;
+  iconProperty: string;
   listId: string;
 }
 ```
