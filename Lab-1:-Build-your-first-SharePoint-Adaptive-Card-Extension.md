@@ -95,10 +95,6 @@ the set of persisted properties of the component (*property bag*).
 2. `TState` -  Unique to ACEs and can *optionally* define the set of
 renderable data.
 
-There may be overlap between these two interfaces. For example,
-`IHelloWorldAdaptiveCardExtensionProps` and `IHelloWorldAdaptiveCardExtensionState` both share the
-`description` property.
-
 ### 3.2 - Render
 
 ```typescript
