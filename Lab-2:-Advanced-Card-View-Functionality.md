@@ -86,16 +86,11 @@ public onInit(): Promise<void> {
 }
 ```
 
-> Temporarily remove where `state` is referenced in the Views.
-
-> Navigate to `src/adaptiveCardExtensions/helloWorld/cardView/CardView.ts`.
-
+> Temporarily remove where `state` is referenced in the AdaptiveCardExtension and  Views.
 ```typescript
-public get data(): IPrimaryTextCardParameters {
-  return {
-    primaryText: strings.PrimaryText,
-    description: ''
-  };
+// tslint:disable-next-line: no-any
+protected onPropertyPaneFieldChanged(propertyPath: string, oldValue: any, newValue: any): void {
+
 }
 ```
 
@@ -104,9 +99,13 @@ public get data(): IPrimaryTextCardParameters {
 ```typescript
 public get data(): IQuickViewData {
   return {
-    title: strings.Title,
-    description: ''
+    subTitle: '',
+    title: strings.Title
   };
+}
+
+public onAction(action: IActionArguments): void {
+
 }
 ```
 
@@ -156,7 +155,7 @@ import { SPHttpClient } from '@microsoft/sp-http';
       )
         .then((response) => response.json())
         .then((jsonResponse) => jsonResponse.value.map(
-          (item) => { return { title: item.Title, description: item.Description }; })
+          (item) => { return { title: item.Title, description: item.description }; })
          )
         .then((items) => this.setState({ items }));
     }
