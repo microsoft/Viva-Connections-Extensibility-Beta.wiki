@@ -155,7 +155,7 @@ import { SPHttpClient } from '@microsoft/sp-http';
       )
         .then((response) => response.json())
         .then((jsonResponse) => jsonResponse.value.map(
-          (item) => { return { title: item.Title, description: item.description }; })
+          (item) => { return { title: item.Title, description: item.Description }; })
          )
         .then((items) => this.setState({ items }));
     }
