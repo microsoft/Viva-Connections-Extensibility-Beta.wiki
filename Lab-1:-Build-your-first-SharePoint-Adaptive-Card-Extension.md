@@ -448,16 +448,14 @@ to encapsulate all your `Edit` mode logic.
 
 ### 3.4.1 - Properties
 
-![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab1-default-config.png?raw=true)
-
-> **NOTE**: Card views are designed to automatically work across all card sizes. Aside from specifying
-a default card size, ACEs cannot control this property.
-
 Other than the `Card size` field, the scaffolded ACE has three configurable fields, which are defined in `getPropertyPaneConfiguration`:
 
 1. `title`
 2. `iconProperty`
 3. `description`
+
+> **NOTE**: Card views are designed to automatically work across all card sizes. Aside from specifying
+a default card size, ACEs cannot control this property.
 
 The `title` and `iconProperty` properties are used in the ACE's `title` and `iconProperty` getters, respectively, to configure the card's title and icon: 
 
