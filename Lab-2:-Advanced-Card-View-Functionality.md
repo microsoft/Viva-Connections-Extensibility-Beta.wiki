@@ -118,7 +118,7 @@ public onAction(action: IActionArguments): void {
 ```json
 "dependencies": {
   // ...
-  "@microsoft/sp-http": "1.13.0-abeta.7"
+  "@microsoft/sp-http": "1.13.0-beta.0"
 },
 ```
 
