@@ -22,12 +22,6 @@ MacOS and Windows 10.
 
 Attendees must use Chromium Edge, Firefox, Chrome, or an equivalent modern browser.
 
-## GitHub
-
-Ensure your GitHub credentials have been shared with Microsoft. You will receive an
-invitation to a private repository named
-[Microsoft/DK-February-2021](https://github.com/microsoft/DK-February-2021/).
-
 > **Note**: Two-factor Authentication must be enabled on your account.
 
 ### Generate a PAT
@@ -39,9 +33,6 @@ Follow GitHub's documentation [creating a personal access token](https://docs.gi
 > **Note**: If you are a part of the Microsoft organization in GitHub
 > you must enable SSO for the Microsoft organization on the generated
 > PAT.
-
-> **Note**: If your account has not been added to the GitHub repo yet. You may
-> temporarily use this PAT `c95bb4b8e40c6728ece3e539ae5d983a6ff8195a`.
 
 ### Update .npmrc
 
@@ -55,7 +46,7 @@ in your home directory. Replace `<TOKEN>` with the PAT from the previous step.
 
 Verify access to the DevKitchen feed.
 
-`npm view @microsoft/generator-sharepoint@1.13.0-abeta.7`
+`npm view @microsoft/generator-sharepoint@1.13.0-beta.0`
 
 ## DevKitchen Tenant Prep
 
