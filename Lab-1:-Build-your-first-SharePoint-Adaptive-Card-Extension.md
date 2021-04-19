@@ -8,7 +8,7 @@ and let SPFx handle making your component look good and work across all platform
 
 Install the DevKitchen SPFx generator.
 ```Shell
-npm install -g @microsoft/generator-sharepoint@1.13.0-abeta.7
+npm install -g @microsoft/generator-sharepoint@1.13.0-beta.0
 ```
 
 Run the generator with the `--plusbeta` option.
