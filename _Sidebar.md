@@ -1,4 +1,7 @@
 [[Home]]
+# Resources
+
+
 # Labs
 * [[Lab 0: Prerequisites|Lab-0:-Prerequisites]]
 * [[Lab 1: Build your first SharePoint Adaptive Card Extension|Lab-1:-Build-your-first-SharePoint-Adaptive-Card-Extension]]
