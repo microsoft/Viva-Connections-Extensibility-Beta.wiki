@@ -6,7 +6,7 @@ and let SPFx handle making your component look good and work across all platform
 
 ## 1 - Scaffold an Adaptive Card Extension project
 
-Install the DevKitchen SPFx generator.
+Install the SPFx generator.
 ```Shell
 npm install -g @microsoft/generator-sharepoint@1.13.0-beta.0
 ```
