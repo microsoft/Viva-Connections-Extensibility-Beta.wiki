@@ -46,4 +46,4 @@ in your home directory. Replace `<TOKEN>` with the PAT from the previous step.
 
 Verify access to the feed.
 
-`npm view @microsoft/generator-sharepoint@1.13.0-beta.0`
+`npm view @microsoft/generator-sharepoint`
