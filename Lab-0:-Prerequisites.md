@@ -44,34 +44,6 @@ in your home directory. Replace `<TOKEN>` with the PAT from the previous step.
 //npm.pkg.github.com/:_authToken=<TOKEN>
 ```
 
-Verify access to the DevKitchen feed.
+Verify access to the feed.
 
 `npm view @microsoft/generator-sharepoint@1.13.0-beta.0`
-
-## DevKitchen Tenant Prep
-
-### Home Site
-
-The root site collection of the DevKitchen Tenant has already been set up as the
-Home Site of the tenant. The Home Site is where the Viva Connections Dashboard can be
-created.
-
-### App Catalog
-
-Go to the tenant admin portal (https://<yourtenant>-admin.sharepoint.com) and
-click on the `More features` in the left nav.  Then click `Open` underneath
-`Apps`.  Choose "App Catalog" and fill out the form to create a new app catalog.
-
-### Disable AAD Security Defaults
-
-Go to the [AAD Properties Page](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview)
-and click on `Manage Security Defaults`. Toggle `Enable Security defaults` to `No`.
-
-### API Permissions
-
-Approximately 5 minutes after you create your app catalog you can run this step.
-Go to the tenant admin portal (https://<yourtenant>-admin.sharepoint.com) and
-click the `API access` option under `Advanced` in the left nav (if this is not
-yet available and you already created the app catalog please ensure you have
-waited 5 minutes).  Allow the API access page to fully load as it will ensure
-updates to the service principal.
