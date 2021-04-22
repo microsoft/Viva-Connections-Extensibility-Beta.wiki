@@ -1,3 +1,10 @@
+## Home Site
+The Viva Connections Dashboard will be available from your [Home Site](https://docs.microsoft.com/en-us/sharepoint/home-site). 
+
+```diff
+- For the developer Beta, you can create Dashboards on any Communication Site. This functionality will NOT be available in production.
+```
+
 ## Environment
 
 Attendees must ensure they are using the following major versions of these dependencies:
