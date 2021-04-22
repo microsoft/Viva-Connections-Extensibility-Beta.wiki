@@ -117,7 +117,7 @@ Repeat Step 1.2 to re-package and re-deploy the solution.
 
 ## 4 - Viva Connections Dashboard
 
-The Viva Connections Dashboard is available on the Home Site of the tenant. A Home Site should have already been provisioned in the test Tenants at (https://<yourtenant>.sharepoint.com).
+The Viva Connections Dashboard is available on the [Home Site](https://docs.microsoft.com/en-us/sharepoint/home-site) of the tenant.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab4-new.png?raw=true)
 
