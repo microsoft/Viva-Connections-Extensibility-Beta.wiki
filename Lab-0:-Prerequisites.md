@@ -51,7 +51,7 @@ Verify access to the feed.
 Should output metadata about the package referencing GitHub's NPM package feed.
 
 ```shell
-C:\Users\keco> npm view @microsoft/generator-sharepoint
+C:\Users\User> npm view @microsoft/generator-sharepoint
 
 @microsoft/generator-sharepoint@1.13.0-beta.3 | SEE LICENSE IN "EULA" FOLDER | deps: 8 | versions: 2
 Yeoman generator for the SharePoint Framework
