@@ -47,3 +47,27 @@ in your home directory. Replace `<TOKEN>` with the PAT from the previous step.
 Verify access to the feed.
 
 `npm view @microsoft/generator-sharepoint`
+
+Should output metadata about the package referencing GitHub's NPM package feed.
+
+```shell
+C:\Users\keco> npm view @microsoft/generator-sharepoint
+
+@microsoft/generator-sharepoint@1.13.0-beta.3 | SEE LICENSE IN "EULA" FOLDER | deps: 8 | versions: 2
+Yeoman generator for the SharePoint Framework
+http://aka.ms/spfx
+
+dist
+.tarball: https://npm.pkg.github.com/download/@microsoft/generator-sharepoint/1.13.0-beta.3/a185d7319bbe1cccfed840965bf849d5f305c1c4d03b176d00bcf159b6a38449
+.shasum: fdfbaebfce2140b7b35a92e55dc59f5e7c333dba
+.integrity: sha512-PXZf5uIRASLDPBQ4AGyuPE2W4Sqt+ihnoU6uJ4dx8PIg5D06zvdmrBWyzOdIOnspsbq5lRDZVj5iFBuv8j1qCA==
+
+dependencies:
+@microsoft/spfx-heft-plugins: 1.13.0-beta.3 update-notifier: ~1.0.2
+@rushstack/node-core-library: 3.36.0        uuid: ~3.1.0
+colors: ~1.2.1                              yeoman-generator: ~2.0.5
+lodash: 4.17.19                             yosay: ~1.1.1
+
+dist-tags:
+latest: 1.13.0-beta.3
+```
