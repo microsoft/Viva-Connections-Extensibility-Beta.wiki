@@ -1,6 +1,6 @@
 [[Home]]
 # Resources
-# [[index|API-Documentation]]
+# [[API Documentation|index]]
 
 # Labs
 * [[Lab 0: Prerequisites|Lab-0:-Prerequisites]]
