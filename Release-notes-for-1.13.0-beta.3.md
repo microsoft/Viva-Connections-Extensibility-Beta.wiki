@@ -1,4 +1,3 @@
-# Release notes for 1.13.0-beta.3
 This is the first set of packages made available for the Viva Connections Extensibility Private Beta. Since this is the first release we'll use the first release notes to document what has changed since the private DevKitchen we ran back in February. A lot of these changes have been a direct result of your feedback during DevKitchen. 🙏  Thanks again to all those who attended and provided feedback!
 
 ## What's new?
