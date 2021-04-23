@@ -18,3 +18,4 @@ This is the first set of packages made available for the Viva Connections Extens
 
 ## What has been removed?
 - Title and icon Property Pane controls are no longer automatically added
+- Temporarily disable support for Fluent icon font names as icons (fix tracked by [issue #2](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/issues/2))
