@@ -1,4 +1,5 @@
 [[Home]]
+
 # Resources
 * [[API Documentation|index]]
 
@@ -8,3 +9,6 @@
 * [[Lab 2: Advanced Card View Functionality|Lab-2:-Advanced-Card-View-Functionality]]
 * [[Lab 3: Advanced Quick View Functionality|Lab-3:-Advanced-Quick-View-Functionality]]
 * [[Lab 4: Adaptive Card Extensions and Teams|Lab-4:-Adaptive-Card-Extensions-and-Teams-Apps]]
+
+# Release Notes
+* [[1.13.0-beta.5|Release-notes-for-1.13.0-beta.5]]
