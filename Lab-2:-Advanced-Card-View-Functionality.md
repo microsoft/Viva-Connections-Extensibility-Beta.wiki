@@ -65,6 +65,15 @@ PropertyPaneTextField('listId', {
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
+> Add a new interface for the List data.
+
+```typescript
+export interface IListItem {
+  title: string;
+  description: string;
+}
+```
+
 > Update the `state` interface.
 
 ```typescript
@@ -129,15 +138,6 @@ npm install
 ### 1.4 - Fetch the list data
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
-
-> Add a new interface for the List data.
-
-```typescript
-export interface IListItem {
-  title: string;
-  description: string;
-}
-```
 
 > Fetch the list data using SPHttpClient.
 
@@ -235,10 +235,15 @@ and display the List items in the `Large` Card size to maximize the use of avail
 ```typescript
 import {
   BaseBasicCardView,
+  IActionArguments
   IBasicCardParameters,
   ICardButton
 } from '@microsoft/sp-adaptive-card-extension-base';
-import { IListItem, QUICK_VIEW_REGISTRY_ID, IHelloWorldAdaptiveCardExtensionProps, IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
+import { 
+  IListItem, QUICK_VIEW_REGISTRY_ID, 
+  IHelloWorldAdaptiveCardExtensionProps, 
+  IHelloWorldAdaptiveCardExtensionState 
+} from '../HelloWorldAdaptiveCardExtension';
 
 // Extend from BaseBasicCardView
 export class MediumCardView extends BaseBasicCardView<IHelloWorldAdaptiveCardExtensionProps, IHelloWorldAdaptiveCardExtensionState> {
