@@ -6,6 +6,10 @@ the steps. Additionally, the ACE can show more details about a particular step i
 
 > Navigate to `src/adaptiveCardExtensions/helloWorld/quickView/QuickView.ts`.
 
+```typescript
+import { IListItem } from '../HelloWorldAdaptiveCardExtension';
+```
+
 > Update the Quick view `data` getter.
 
 ```typescript
@@ -97,7 +101,7 @@ does nothing.
 > `DetailedQuickView.ts`.
 
 ```typescript
-import { BaseAdaptiveCardView, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
+import { BaseAdaptiveCardView, IActionArguments, ISPFxAdaptiveCard } from '@microsoft/sp-adaptive-card-extension-base';
 import { IHelloWorldAdaptiveCardExtensionProps, IHelloWorldAdaptiveCardExtensionState } from '../HelloWorldAdaptiveCardExtension';
 
 export interface IDetailedViewData {
@@ -213,6 +217,10 @@ onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 > Handle when an item is selected from the Quick view.
 
 ```typescript
+import { DETAILED_QUICK_VIEW_REGISTRY_ID } from '../HelloWorldAdaptiveCardExtension`;
+```
+
+```typescript
 public onAction(action: IActionArguments): void {
   if (action.type === 'Submit') {
     const { id, newIndex } = action.data;
@@ -256,6 +264,10 @@ for any bookkeeping between the transition.
 > Navigate to `src/adaptiveCardExtensions/helloWorld/HelloWorldAdaptiveCardExtension.ts`.
 
 > Keep a private member to track the previous index during a `RenderType` change.
+
+```typescript
+import { RenderType } from '@microsoft/sp-adaptive-card-extension-base';
+```
 
 ```typescript
 protected onRenderTypeChanged(oldRenderType: RenderType): void {
