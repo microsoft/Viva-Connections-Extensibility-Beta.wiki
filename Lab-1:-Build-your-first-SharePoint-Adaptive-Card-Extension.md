@@ -242,7 +242,7 @@ implemented then nothing will happen when the Card is clicked.
 > Change the Card selection to open the Quick view.
 
 ```typescript
-public get onCardSelection(): IQuickViewButton | IExternalLinkButton | undefined {
+public get onCardSelection(): IQuickViewCardAction | IExternalLinkCardAction | undefined {
   return {
     type: 'QuickView',
     parameters: {
