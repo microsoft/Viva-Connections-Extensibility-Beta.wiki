@@ -82,7 +82,7 @@ Click on the `Quick View` button on the ACE.
 
 ```typescript
 export default class HelloWorldAdaptiveCardExtension extends BaseAdaptiveCardExtension<
-  IHelloWorldAdaptiveCardExtensionProps
+  IHelloWorldAdaptiveCardExtensionProps,
   IHelloWorldAdaptiveCardExtensionState
 > {
   // ...
