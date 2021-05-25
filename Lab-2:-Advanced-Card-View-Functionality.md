@@ -235,7 +235,7 @@ and display the List items in the `Large` Card size to maximize the use of avail
 ```typescript
 import {
   BaseBasicCardView,
-  IActionArguments
+  IActionArguments,
   IBasicCardParameters,
   ICardButton
 } from '@microsoft/sp-adaptive-card-extension-base';
