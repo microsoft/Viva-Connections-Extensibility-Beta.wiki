@@ -217,7 +217,7 @@ onto a View stack. ACEs can use the `ViewNavigator` to manipulate the stack.
 > Handle when an item is selected from the Quick view.
 
 ```typescript
-import { DETAILED_QUICK_VIEW_REGISTRY_ID } from '../HelloWorldAdaptiveCardExtension`;
+import { DETAILED_QUICK_VIEW_REGISTRY_ID } from '../HelloWorldAdaptiveCardExtension';
 ```
 
 ```typescript
@@ -267,6 +267,9 @@ for any bookkeeping between the transition.
 
 ```typescript
 import { RenderType } from '@microsoft/sp-adaptive-card-extension-base';
+import { DetailedView } from './quickView/DetailedQuickView';
+
+private _cardIndex: number;
 ```
 
 ```typescript
