@@ -7,15 +7,10 @@
 > This API is provided as a preview for developers and may change based on feedback that we receive. Do not use this API in a production environment.
 >
 
-The description of the Adaptive Card Extension.
+The description of the Adaptive Card Extension defined in the manifest.
 
 <b>Signature:</b>
 
 ```typescript
 protected get description(): string;
 ```
-
-## Remarks
-
-By default, this returns the description defined in the manifest.
-

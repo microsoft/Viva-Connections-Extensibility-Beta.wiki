@@ -14,3 +14,8 @@ Controls the style of the button.
 ```typescript
 style?: ActionStyle;
 ```
+
+## Remarks
+
+The destructive Action style is not supported in Card views
+
