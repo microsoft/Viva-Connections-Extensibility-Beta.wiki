@@ -12,3 +12,4 @@
 
 # Release Notes
 * [[1.13.0-beta.5|Release-notes-for-1.13.0-beta.5]]
+* [[1.13.0-beta.11|Release-notes-for-1.13.0-beta.11]]
