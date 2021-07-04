@@ -38,6 +38,8 @@ Before digging into the code, run the scaffolded output and see what an Adaptive
 Card Extension looks like. The inner development loop with ACEs is very similar to SPFx
 Web Parts. We can serve locally and run the code on the workbench.
 
+> __NOTE__: If you have never used SPFx or this is a new environment, run `gulp trust-dev-cert` before running the next step. A developer certificate needs to be installed to trust serving the code from localhost.
+
 ```Shell
 gulp serve -l --nobrowser
 ```
