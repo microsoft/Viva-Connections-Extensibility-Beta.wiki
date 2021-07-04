@@ -215,6 +215,9 @@ Once the code is being served, navigate to the hosted Workbench.
 
 > https://{tenant}.sharepoint.com/_layouts/15/workbench.aspx
 
+> __NOTE__: Remove any old instance of the ACE from your Workbench. ACE instances from Lab 1 will show an error message since the ACE
+properties have been updated.
+
 Open the Toolbox and select your ACE.
 
 ![](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/blob/master/assets/lab2-ace-1.png?raw=true)
