@@ -1,3 +1,3 @@
-Welcome to the Viva Connections Extensibility Private Beta Wiki!
+Documentation moved to official docs.microsoft.com platform
 
-Please start with [Lab 0](https://github.com/microsoft/Viva-Connections-Extensibility-Private-Beta/wiki/Lab-0-%E2%80%90-Prerequisites).
+- [Viva Extensibility Documentation](https://docs.microsoft.com/en-us/sharepoint/dev/spfx/viva/overview-viva-connections).
