@@ -12,5 +12,5 @@ Parameters passed to the Submit event handler.
 <b>Signature:</b>
 
 ```typescript
-parameters: unknown;
+parameters: ISubmitCardParameters;
 ```

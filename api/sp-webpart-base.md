@@ -84,7 +84,6 @@ This package defines the APIs used by developers to create a custom web part. A 
 |  [IPropertyPaneTextFieldProps](./sp-webpart-base.ipropertypanetextfieldprops) | PropertyPaneTextField component props. |
 |  [IPropertyPaneToggleProps](./sp-webpart-base.ipropertypanetoggleprops) | PropertyPaneToggle component props. |
 |  [ISDKs](./sp-webpart-base.isdks) | Conditional set of SDKs provided by SPFx dependent on the environment. |
-|  [ISerializedServerProcessedData](./sp-webpart-base.iserializedserverprocesseddata) | Contains collections of data that can be processed by server side services like search index and link fixup |
 |  [ISerializedWebPartData](./sp-webpart-base.iserializedwebpartdata) | This structure represents the part of the serialized state of a web part which is controlled by the web part. It is extended by IWebPartData which contains additional data added by the framework to the serialized data. |
 |  [IWebPartContext](./sp-webpart-base.iwebpartcontext) | The base context interface for client-side web parts. |
 |  [IWebPartData](./sp-webpart-base.iwebpartdata) | This structure represents the serialized state of a web part. |

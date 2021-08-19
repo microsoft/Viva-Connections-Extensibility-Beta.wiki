@@ -26,8 +26,10 @@ This package supports development of client-side components (e.g. web parts, cli
 
 |  Interface | Description |
 |  --- | --- |
+|  [IComponentPropertyMetadata](./sp-component-base.icomponentpropertymetadata) | This is the structure used for map values for component properties metadata. |
 |  [IReadonlyFontStyles](./sp-component-base.ireadonlyfontstyles) |  |
 |  [IReadonlyTheme](./sp-component-base.ireadonlytheme) | Immutable ITheme. |
+|  [ISerializedServerProcessedData](./sp-component-base.iserializedserverprocesseddata) | Contains collections of data that can be processed by server side services like search index and link fixup |
 |  [ITheme](./sp-component-base.itheme) | Collection of theme values, which can be used to programatically style components. |
 
 ## Type Aliases

@@ -24,6 +24,7 @@ The constructor for this class is marked as internal. Third-party code should no
 
 |  Property | Modifiers | Type | Description |
 |  --- | --- | --- | --- |
+|  [deviceContext](./sp-adaptive-card-extension-base.adaptivecardextensioncontext.devicecontext) |  | [DeviceContext](./sp-adaptive-card-extension-base.devicecontext) | <b><i>(BETA)</i></b> |
 |  [manifest](./sp-adaptive-card-extension-base.adaptivecardextensioncontext.manifest) |  | IAdaptiveCardExtensionManifest&lt;unknown&gt; | <b><i>(BETA)</i></b> See [BaseComponentContext.manifest](./sp-component-base.basecomponentcontext.manifest) |
 |  [propertyPane](./sp-adaptive-card-extension-base.adaptivecardextensioncontext.propertypane) |  | [IPropertyPaneAccessor](./sp-webpart-base.ipropertypaneaccessor) \| undefined | <b><i>(BETA)</i></b> See [IPropertyPaneAccessor](./sp-webpart-base.ipropertypaneaccessor) |
 

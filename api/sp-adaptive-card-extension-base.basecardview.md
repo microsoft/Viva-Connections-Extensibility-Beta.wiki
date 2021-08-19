@@ -26,5 +26,5 @@ No third-party Card views should inherit from this class.
 |  --- | --- | --- | --- |
 |  [cardButtons](./sp-adaptive-card-extension-base.basecardview.cardbuttons) |  | \[[ICardButton](./sp-adaptive-card-extension-base.icardbutton)<!-- -->\] \| \[[ICardButton](./sp-adaptive-card-extension-base.icardbutton)<!-- -->, [ICardButton](./sp-adaptive-card-extension-base.icardbutton)<!-- -->\] \| undefined | <b><i>(BETA)</i></b> The buttons displayed on the Card. |
 |  [data](./sp-adaptive-card-extension-base.basecardview.data) |  | TData | <b><i>(BETA)</i></b> The data used to render the Card view. |
-|  [onCardSelection](./sp-adaptive-card-extension-base.basecardview.oncardselection) |  | [IQuickViewCardAction](./sp-adaptive-card-extension-base.iquickviewcardaction) \| [IExternalLinkCardAction](./sp-adaptive-card-extension-base.iexternallinkcardaction) \| undefined | <b><i>(BETA)</i></b> Action to invoke when the card is selected. |
+|  [onCardSelection](./sp-adaptive-card-extension-base.basecardview.oncardselection) |  | [IQuickViewCardAction](./sp-adaptive-card-extension-base.iquickviewcardaction) \| [IExternalLinkCardAction](./sp-adaptive-card-extension-base.iexternallinkcardaction) \| [ISelectMediaCardAction](./sp-adaptive-card-extension-base.iselectmediacardaction) \| undefined | <b><i>(BETA)</i></b> Action to invoke when the card is selected. |
 

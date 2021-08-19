@@ -27,6 +27,6 @@ When the `serialize()` API is called on a web part, the output should be this st
 |  [id](./sp-webpart-base.iwebpartdata.id) | string | Universally unique web part Type id. |
 |  [instanceId](./sp-webpart-base.iwebpartdata.instanceid) | string | Universally unique instance id of the web part. A web part can have multiple instances on a page. This id is expected to be universally unique across time and page boundaries. |
 |  [properties?](./sp-webpart-base.iwebpartdata.properties) | any | <i>(Optional)</i> Web part specific properties. The individual web part owns the definition of these properties. |
-|  [serverProcessedContent?](./sp-webpart-base.iwebpartdata.serverprocessedcontent) | [ISerializedServerProcessedData](./sp-webpart-base.iserializedserverprocesseddata) | <i>(Optional)</i> The collections of data that can be processed by server side services like search index and link fixup |
+|  [serverProcessedContent?](./sp-webpart-base.iwebpartdata.serverprocessedcontent) | [ISerializedServerProcessedData](./sp-component-base.iserializedserverprocesseddata) | <i>(Optional)</i> The collections of data that can be processed by server side services like search index and link fixup |
 |  [title](./sp-webpart-base.iwebpartdata.title) | string | Web part title |
 

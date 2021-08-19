@@ -12,5 +12,5 @@ This is a temporary workaround to an Adaptive Card schema bug.
 <b>Signature:</b>
 
 ```typescript
-actions?: (ISubmitAction | IOpenUrlAction | IShowCardAction)[];
+actions?: (ISubmitAction | IOpenUrlAction | IShowCardAction | ISelectMediaAction)[];
 ```

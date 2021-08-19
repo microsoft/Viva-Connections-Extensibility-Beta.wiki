@@ -9,17 +9,13 @@ This is the structure used for map values in `IWebPartPropertiesMetadata`
 <b>Signature:</b>
 
 ```typescript
-export interface IWebPartPropertyMetadata
+export interface IWebPartPropertyMetadata extends IComponentPropertyMetadata
 ```
+<b>Extends:</b> [IComponentPropertyMetadata](./sp-component-base.icomponentpropertymetadata)
 
 ## Properties
 
 |  Property | Type | Description |
 |  --- | --- | --- |
 |  [dynamicPropertyType?](./sp-webpart-base.iwebpartpropertymetadata.dynamicpropertytype) | 'boolean' \| 'number' \| 'string' \| 'array' \| 'object' | <i>(Optional)</i> If specified, indicates that the property is a dynamic property and the type of the dynamic property. |
-|  [isHtmlString?](./sp-webpart-base.iwebpartpropertymetadata.ishtmlstring) | boolean | <i>(Optional)</i> Indicates whether the property should be serialized as HTML. |
-|  [isImageSource?](./sp-webpart-base.iwebpartpropertymetadata.isimagesource) | boolean | <i>(Optional)</i> Indicates if the property contains a link. This allows SharePoint server to treat the value as such and perform services like link fix-up, search indexing, loading from CDN, etc. |
-|  [isLink?](./sp-webpart-base.iwebpartpropertymetadata.islink) | boolean | <i>(Optional)</i> Indicates if the property contains a link. This allows SharePoint server to treat the value as such and perform services like search indexing, link fix-up, loading from CDN, etc. |
-|  [isSearchablePlainText?](./sp-webpart-base.iwebpartpropertymetadata.issearchableplaintext) | boolean | <i>(Optional)</i> Indicates if the property contains plain text that should be search-indexed by SharePoint. |
-|  [shouldNotPersist?](./sp-webpart-base.iwebpartpropertymetadata.shouldnotpersist) | boolean | <i>(Optional)</i> Indicates if the framework should persist the property on the server. |
 

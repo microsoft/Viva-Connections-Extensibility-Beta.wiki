@@ -24,6 +24,7 @@ No third-party views should inherit from this class.
 |  Property | Modifiers | Type | Description |
 |  --- | --- | --- | --- |
 |  [cardNavigator](./sp-adaptive-card-extension-base.baseview.cardnavigator) |  | [ViewNavigator](./sp-adaptive-card-extension-base.viewnavigator)<!-- -->&lt;[BaseCardView](./sp-adaptive-card-extension-base.basecardview)<!-- -->&lt;TProperties, TState&gt;&gt; | <b><i>(BETA)</i></b> See [BaseAdaptiveCardExtension.cardNavigator](./sp-adaptive-card-extension-base.baseadaptivecardextension.cardnavigator)<!-- -->. |
+|  [cardSize](./sp-adaptive-card-extension-base.baseview.cardsize) |  | [CardSize](./sp-adaptive-card-extension-base.cardsize) | <b><i>(BETA)</i></b> See [BaseAdaptiveCardExtension.cardSize](./sp-adaptive-card-extension-base.baseadaptivecardextension.cardsize)<!-- -->. |
 |  [data](./sp-adaptive-card-extension-base.baseview.data) |  | TData \| undefined | <b><i>(BETA)</i></b> The data used to render the View. |
 |  [properties](./sp-adaptive-card-extension-base.baseview.properties) |  | TProperties | <b><i>(BETA)</i></b> See [BaseAdaptiveCardExtension.properties](./sp-adaptive-card-extension-base.baseadaptivecardextension.properties)<!-- -->. |
 |  [quickViewNavigator](./sp-adaptive-card-extension-base.baseview.quickviewnavigator) |  | [QuickViewNavigator](./sp-adaptive-card-extension-base.quickviewnavigator)<!-- -->&lt;[BaseAdaptiveCardView](./sp-adaptive-card-extension-base.baseadaptivecardview)<!-- -->&lt;TProperties, TState&gt;&gt; | <b><i>(BETA)</i></b> See [BaseAdaptiveCardExtension.quickViewNavigator](./sp-adaptive-card-extension-base.baseadaptivecardextension.quickviewnavigator)<!-- -->. |
@@ -36,4 +37,5 @@ No third-party views should inherit from this class.
 |  --- | --- | --- |
 |  [onAction(action)](./sp-adaptive-card-extension-base.baseview.onaction) |  | <b><i>(BETA)</i></b> Action handler for Adaptive Card Actions. |
 |  [setState(newState)](./sp-adaptive-card-extension-base.baseview.setstate) |  | <b><i>(BETA)</i></b> See [BaseAdaptiveCardExtension.setState()](./sp-adaptive-card-extension-base.baseadaptivecardextension.setstate)<!-- -->. |
+|  [setVisibility(isVisible)](./sp-adaptive-card-extension-base.baseview.setvisibility) |  | <b><i>(BETA)</i></b> Sets visibility to false and rerenders the card. See [BaseAdaptiveCardExtension.isVisible](./sp-adaptive-card-extension-base.baseadaptivecardextension.isvisible)<!-- -->. |
 

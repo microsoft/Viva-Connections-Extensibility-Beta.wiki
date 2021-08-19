@@ -25,12 +25,20 @@ This package defines the APIs for creating SPFx Adaptive Card Extensions. Adapti
 |  [QuickViewNavigator](./sp-adaptive-card-extension-base.quickviewnavigator) | <b><i>(BETA)</i></b> Manages a stack of Adaptive Card views for the Quick view. |
 |  [ViewNavigator](./sp-adaptive-card-extension-base.viewnavigator) | <b><i>(BETA)</i></b> Manages a stack of views. |
 
+## Enumerations
+
+|  Enumeration | Description |
+|  --- | --- |
+|  [MediaType](./sp-adaptive-card-extension-base.mediatype) | <b><i>(BETA)</i></b> Enum value to specify the type of media. |
+
 ## Interfaces
 
 |  Interface | Description |
 |  --- | --- |
 |  [IAction](./sp-adaptive-card-extension-base.iaction) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IAdaptiveCard](./sp-adaptive-card-extension-base.iadaptivecard) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
+|  [IAdaptiveCardExtensionPropertiesMetadata](./sp-adaptive-card-extension-base.iadaptivecardextensionpropertiesmetadata) | <b><i>(BETA)</i></b> This structure is used to define metadata for Adaptive Card Extension properties as a map of string to <code>IAdaptiveCardExtensionPropertiesMetadata</code> |
+|  [IAdaptiveCardExtensionPropertyMetadata](./sp-adaptive-card-extension-base.iadaptivecardextensionpropertymetadata) | <b><i>(BETA)</i></b> This is the structure used for map values in <code>IAdaptiveCardExtensionPropertiesMetadata</code>. |
 |  [IBackgroundImage](./sp-adaptive-card-extension-base.ibackgroundimage) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IBaseActionArguments](./sp-adaptive-card-extension-base.ibaseactionarguments) | <b><i>(BETA)</i></b> Base object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) when an Adaptive Card Action is executed. |
 |  [IBaseCardParameters](./sp-adaptive-card-extension-base.ibasecardparameters) | <b><i>(BETA)</i></b> The primitive data parameters for every Card view. |
@@ -39,6 +47,7 @@ This package defines the APIs for creating SPFx Adaptive Card Extensions. Adapti
 |  [ICardElement](./sp-adaptive-card-extension-base.icardelement) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IColumn](./sp-adaptive-card-extension-base.icolumn) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IColumnSet](./sp-adaptive-card-extension-base.icolumnset) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
+|  [IConfirmationDialog](./sp-adaptive-card-extension-base.iconfirmationdialog) | <b><i>(BETA)</i></b> Confirmation Dialog option that is passed through <code>Submit</code> Action is executed. |
 |  [IContainer](./sp-adaptive-card-extension-base.icontainer) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IExternalLinkCardAction](./sp-adaptive-card-extension-base.iexternallinkcardaction) | <b><i>(BETA)</i></b> Open an external link. |
 |  [IExternalLinkParameters](./sp-adaptive-card-extension-base.iexternallinkparameters) | <b><i>(BETA)</i></b> Parameters for opening an external link. |
@@ -52,12 +61,18 @@ This package defines the APIs for creating SPFx Adaptive Card Extensions. Adapti
 |  [IQuickViewCardAction](./sp-adaptive-card-extension-base.iquickviewcardaction) | <b><i>(BETA)</i></b> Open the quick view. |
 |  [IQuickViewParameters](./sp-adaptive-card-extension-base.iquickviewparameters) | <b><i>(BETA)</i></b> Parameters for opening a Quick view. |
 |  [IRichTextBlock](./sp-adaptive-card-extension-base.irichtextblock) | <b><i>(BETA)</i></b> Interface for RichTextBlock. Does not exist in <code>adaptivecard</code> package schema types |
+|  [ISelectMediaAction](./sp-adaptive-card-extension-base.iselectmediaaction) | <b><i>(BETA)</i></b> Interface for new Viva Select Media action |
+|  [ISelectMediaActionArguments](./sp-adaptive-card-extension-base.iselectmediaactionarguments) | <b><i>(BETA)</i></b> The object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) when a <code>SelectMedia</code> Action is executed. |
+|  [ISelectMediaActionParameters](./sp-adaptive-card-extension-base.iselectmediaactionparameters) | <b><i>(BETA)</i></b> Parameters that can be supplied with the Viva Select Media Action. |
+|  [ISelectMediaAttachment](./sp-adaptive-card-extension-base.iselectmediaattachment) | <b><i>(BETA)</i></b> This object represents the data returned by the native media picker API. |
+|  [ISelectMediaCardAction](./sp-adaptive-card-extension-base.iselectmediacardaction) | <b><i>(BETA)</i></b> Invoke an <code>VivaAction.SelectMedia</code> event. |
 |  [IShowCardAction](./sp-adaptive-card-extension-base.ishowcardaction) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [IShowCardActionArguments](./sp-adaptive-card-extension-base.ishowcardactionarguments) | <b><i>(BETA)</i></b> The object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) when a <code>ShowCard</code> Action is executed. |
 |  [ISPFxAdaptiveCard](./sp-adaptive-card-extension-base.ispfxadaptivecard) | <b><i>(BETA)</i></b> SPFx Adaptive Card Extension schema. |
 |  [ISubmitAction](./sp-adaptive-card-extension-base.isubmitaction) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [ISubmitActionArguments](./sp-adaptive-card-extension-base.isubmitactionarguments) | <b><i>(BETA)</i></b> The object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) when a <code>Submit</code> Action is executed. |
 |  [ISubmitCardAction](./sp-adaptive-card-extension-base.isubmitcardaction) | <b><i>(BETA)</i></b> Invoke an <code>Action.Submit</code> event. |
+|  [ISubmitCardParameters](./sp-adaptive-card-extension-base.isubmitcardparameters) | <b><i>(BETA)</i></b> Parameters for submit card action. |
 |  [ITextBlock](./sp-adaptive-card-extension-base.itextblock) | <b><i>(BETA)</i></b> Interface copied from <code>adaptivecard</code> package |
 |  [ITextRun](./sp-adaptive-card-extension-base.itextrun) | <b><i>(BETA)</i></b> Interface does not exist in <code>adaptivecard</code> package |
 
@@ -68,6 +83,7 @@ This package defines the APIs for creating SPFx Adaptive Card Extensions. Adapti
 |  [ActionStyle](./sp-adaptive-card-extension-base.actionstyle) | <b><i>(BETA)</i></b> Type copied from <code>adaptivecard</code> package |
 |  [CardSize](./sp-adaptive-card-extension-base.cardsize) | <b><i>(BETA)</i></b> Size of the Card view. |
 |  [ContainerStyle](./sp-adaptive-card-extension-base.containerstyle) | <b><i>(BETA)</i></b> Type copied from <code>adaptivecard</code> package |
+|  [DeviceContext](./sp-adaptive-card-extension-base.devicecontext) | <b><i>(BETA)</i></b> <code>WebView</code> indicates the Adaptive Card Extension is rendering through a web browser equivalent. <code>Mobile</code> indicates the Adaptive Card Extension is rendering natively on a mobile platform. |
 |  [HorizontalAlignment](./sp-adaptive-card-extension-base.horizontalalignment) | <b><i>(BETA)</i></b> Type copied from <code>adaptivecard</code> package |
 |  [IActionArguments](./sp-adaptive-card-extension-base.iactionarguments) | <b><i>(BETA)</i></b> The object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) when an Adaptive Card Action is executed. |
 |  [ICardAction](./sp-adaptive-card-extension-base.icardaction) | <b><i>(BETA)</i></b> Type of handler for when a button is pressed. |

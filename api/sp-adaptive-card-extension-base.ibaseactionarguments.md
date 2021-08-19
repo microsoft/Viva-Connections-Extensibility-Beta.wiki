@@ -17,12 +17,12 @@ export interface IBaseActionArguments
 
 ## Remarks
 
-Only `Submit` and `ShowCard` actions are routed to the [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) handler.
+Only `Submit`<!-- -->, `ShowCard` and 'VivaAction.SelectMedia' actions are routed to the [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) handler.
 
 ## Properties
 
 |  Property | Type | Description |
 |  --- | --- | --- |
 |  [id?](./sp-adaptive-card-extension-base.ibaseactionarguments.id) | string | <b><i>(BETA)</i></b> <i>(Optional)</i> The id specified in the Adaptive Card template |
-|  [type](./sp-adaptive-card-extension-base.ibaseactionarguments.type) | 'Submit' \| 'ShowCard' | <b><i>(BETA)</i></b> The type of Adaptive Card Action. |
+|  [type](./sp-adaptive-card-extension-base.ibaseactionarguments.type) | 'Submit' \| 'ShowCard' \| 'VivaAction.SelectMedia' | <b><i>(BETA)</i></b> The type of Adaptive Card Action. |
 

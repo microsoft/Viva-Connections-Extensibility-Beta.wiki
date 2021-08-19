@@ -19,6 +19,7 @@ export interface IBaseCardParameters
 
 |  Property | Type | Description |
 |  --- | --- | --- |
+|  [iconAltText?](./sp-adaptive-card-extension-base.ibasecardparameters.iconalttext) | string | <b><i>(BETA)</i></b> <i>(Optional)</i> The icon alt text. |
 |  [iconProperty?](./sp-adaptive-card-extension-base.ibasecardparameters.iconproperty) | string | <b><i>(BETA)</i></b> <i>(Optional)</i> The icon to display. |
 |  [title?](./sp-adaptive-card-extension-base.ibasecardparameters.title) | string | <b><i>(BETA)</i></b> <i>(Optional)</i> The title to display. |
 

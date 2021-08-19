@@ -20,5 +20,5 @@ export interface ISPFxAdaptiveCard extends Omit<IAdaptiveCard, 'actions'>
 
 |  Property | Type | Description |
 |  --- | --- | --- |
-|  [actions?](./sp-adaptive-card-extension-base.ispfxadaptivecard.actions) | ([ISubmitAction](./sp-adaptive-card-extension-base.isubmitaction) \| [IOpenUrlAction](./sp-adaptive-card-extension-base.iopenurlaction) \| [IShowCardAction](./sp-adaptive-card-extension-base.ishowcardaction)<!-- -->)\[\] | <b><i>(BETA)</i></b> <i>(Optional)</i> This is a temporary workaround to an Adaptive Card schema bug. |
+|  [actions?](./sp-adaptive-card-extension-base.ispfxadaptivecard.actions) | ([ISubmitAction](./sp-adaptive-card-extension-base.isubmitaction) \| [IOpenUrlAction](./sp-adaptive-card-extension-base.iopenurlaction) \| [IShowCardAction](./sp-adaptive-card-extension-base.ishowcardaction) \| [ISelectMediaAction](./sp-adaptive-card-extension-base.iselectmediaaction)<!-- -->)\[\] | <b><i>(BETA)</i></b> <i>(Optional)</i> This is a temporary workaround to an Adaptive Card schema bug. |
 

@@ -12,7 +12,7 @@ Type of handler for when a button is pressed.
 <b>Signature:</b>
 
 ```typescript
-export declare type ICardAction = IQuickViewCardAction | IExternalLinkCardAction | ISubmitCardAction;
+export declare type ICardAction = IQuickViewCardAction | IExternalLinkCardAction | ISubmitCardAction | ISelectMediaCardAction;
 ```
-<b>References:</b> [IQuickViewCardAction](./sp-adaptive-card-extension-base.iquickviewcardaction)<!-- -->, [IExternalLinkCardAction](./sp-adaptive-card-extension-base.iexternallinkcardaction)<!-- -->, [ISubmitCardAction](./sp-adaptive-card-extension-base.isubmitcardaction)
+<b>References:</b> [IQuickViewCardAction](./sp-adaptive-card-extension-base.iquickviewcardaction)<!-- -->, [IExternalLinkCardAction](./sp-adaptive-card-extension-base.iexternallinkcardaction)<!-- -->, [ISubmitCardAction](./sp-adaptive-card-extension-base.isubmitcardaction)<!-- -->, [ISelectMediaCardAction](./sp-adaptive-card-extension-base.iselectmediacardaction)
 

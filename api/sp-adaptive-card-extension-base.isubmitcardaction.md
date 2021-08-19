@@ -19,6 +19,7 @@ export interface ISubmitCardAction
 
 |  Property | Type | Description |
 |  --- | --- | --- |
-|  [parameters](./sp-adaptive-card-extension-base.isubmitcardaction.parameters) | unknown | <b><i>(BETA)</i></b> Parameters passed to the Submit event handler. |
+|  [confirmationDialog?](./sp-adaptive-card-extension-base.isubmitcardaction.confirmationdialog) | [IConfirmationDialog](./sp-adaptive-card-extension-base.iconfirmationdialog) | <b><i>(BETA)</i></b> <i>(Optional)</i> Confirmation dialog option passed to the submit handler. |
+|  [parameters](./sp-adaptive-card-extension-base.isubmitcardaction.parameters) | [ISubmitCardParameters](./sp-adaptive-card-extension-base.isubmitcardparameters) | <b><i>(BETA)</i></b> Parameters passed to the Submit event handler. |
 |  [type](./sp-adaptive-card-extension-base.isubmitcardaction.type) | 'Submit' | <b><i>(BETA)</i></b> Indicates this is a Submit button. |
 

@@ -12,11 +12,11 @@ The object passed to [BaseView.onAction()](./sp-adaptive-card-extension-base.bas
 <b>Signature:</b>
 
 ```typescript
-export declare type IActionArguments = ISubmitActionArguments | IShowCardActionArguments;
+export declare type IActionArguments = ISubmitActionArguments | IShowCardActionArguments | ISelectMediaActionArguments;
 ```
-<b>References:</b> [ISubmitActionArguments](./sp-adaptive-card-extension-base.isubmitactionarguments)<!-- -->, [IShowCardActionArguments](./sp-adaptive-card-extension-base.ishowcardactionarguments)
+<b>References:</b> [ISubmitActionArguments](./sp-adaptive-card-extension-base.isubmitactionarguments)<!-- -->, [IShowCardActionArguments](./sp-adaptive-card-extension-base.ishowcardactionarguments)<!-- -->, [ISelectMediaActionArguments](./sp-adaptive-card-extension-base.iselectmediaactionarguments)
 
 ## Remarks
 
-Only `Submit` and `ShowCard` actions are routed to the [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) handler.
+Only `Submit`<!-- -->, `ShowCard` and 'SelectMedia' actions are routed to the [BaseView.onAction()](./sp-adaptive-card-extension-base.baseview.onaction) handler.
 

@@ -12,5 +12,5 @@ The type of Adaptive Card Action.
 <b>Signature:</b>
 
 ```typescript
-type: 'Submit' | 'ShowCard';
+type: 'Submit' | 'ShowCard' | 'VivaAction.SelectMedia';
 ```

@@ -13,5 +13,5 @@ Action to invoke when the card is selected.
 
 ```typescript
 /** @virtual */
-get onCardSelection(): IQuickViewCardAction | IExternalLinkCardAction | undefined;
+get onCardSelection(): IQuickViewCardAction | IExternalLinkCardAction | ISelectMediaCardAction | undefined;
 ```
